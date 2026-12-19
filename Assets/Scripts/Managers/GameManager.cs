@@ -8,6 +8,9 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance = null;
 
+    [SerializeField]
+    private LineManager lineManager;
+
     private bool _paused = false;
 
     private bool _canPause = true;

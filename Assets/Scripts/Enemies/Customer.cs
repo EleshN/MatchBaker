@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MatchEnemy : MonoBehaviour
+public class Customer : MonoBehaviour
 {
     [SerializeField]
     GameObject favoriteItem;
@@ -36,6 +36,7 @@ public class MatchEnemy : MonoBehaviour
     Vector2 walkDirection;
     float wanderStateTimer;
     Vector3 wanderOrigin;
+    Vector3 lineTarget;
 
 
     // Start is called before the first frame update
@@ -44,6 +45,7 @@ public class MatchEnemy : MonoBehaviour
         state = EnemyState.WANDERING;
         wanderOrigin = transform.position;
         player = GameObject.Find("Player");
+        Debug.Log(player);
     }
 
     // Update is called once per frame
@@ -77,9 +79,7 @@ public class MatchEnemy : MonoBehaviour
                 transform.position += toPlayer.normalized * speed * baitedSpeedMultiplier * Time.deltaTime;
                 break;
             case EnemyState.IN_LINE:
-                // TODO: have some sort of central line queue. alert all enemies
-                // in line when they can move forward and remove/start serving
-                // the one at the front
+                transform.position = Vector3.MoveTowards(transform.position, lineTarget, speed * Time.deltaTime);
                 break;
             case EnemyState.SERVED:
                 // TODO: currently being served. have some sort of timer that
@@ -92,7 +92,30 @@ public class MatchEnemy : MonoBehaviour
         }
     }
 
-    // TODO: switch to baited state when in player collision box
+    public void EnterLine(Vector3 target)
+    {
+        state = EnemyState.IN_LINE;
+        lineTarget = target;
+    }
+
+    public void AdvanceInLine(Vector3 offset)
+    {
+        lineTarget += offset;
+    }
+
+    public void Serve()
+    {
+        state = EnemyState.SERVED;
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        // TODO: only get baited if favorite item matches player's item
+        if (state == EnemyState.WANDERING && other.gameObject == player)
+        {
+            state = EnemyState.BAITED;
+        }
+    }
 
     // TODO: maybe remove baited state when really far away from player
     // (or maybe there's some other way to do this)
