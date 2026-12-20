@@ -30,6 +30,7 @@ public class InputManager : MonoBehaviour
 
     [Header("Public Input Access")]
     //Basic Actions
+
     public Vector2 MoveInput { get; private set; }
     public bool JumpJustPressed { get; private set; }
     public bool JumpBeingHeld { get; private set; }
