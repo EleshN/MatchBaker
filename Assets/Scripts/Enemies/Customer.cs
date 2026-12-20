@@ -39,13 +39,11 @@ public class Customer : MonoBehaviour
     Vector3 lineTarget;
 
 
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         state = EnemyState.WANDERING;
         wanderOrigin = transform.position;
         player = GameObject.Find("Player");
-        Debug.Log(player);
     }
 
     // Update is called once per frame

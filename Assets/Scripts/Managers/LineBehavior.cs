@@ -1,23 +1,27 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LineManager : MonoBehaviour
+public class LineBehavior : MonoBehaviour
 {
     [SerializeField]
-    Vector3 anchorPosition;
+    Customer customerPrefab;
+
+    [SerializeField]
+    int startingCustomerCount = 3;
 
     [SerializeField]
     Vector3 offset;
 
     Queue<Customer> line = new Queue<Customer>();
 
-    public void Initialize(List<Customer> customers)
+    void Start()
     {
         line.Clear();
 
-        Vector3 position = anchorPosition;
-        foreach (Customer customer in customers)
+        Vector3 position = transform.position;
+        for (int i = 0; i < startingCustomerCount; i++)
         {
+            Customer customer = Instantiate(customerPrefab, position, Quaternion.identity);
             line.Enqueue(customer);
             customer.EnterLine(position);
             position -= offset;
