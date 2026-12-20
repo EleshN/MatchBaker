@@ -19,6 +19,10 @@ public class TopDownPlayerMovement : MonoBehaviour
     {
         AcceptInputs = true;
     }
+    public static bool InputsOn()
+    {
+        return AcceptInputs;
+    }
     private Rigidbody2D _rb;
 
     // Start is called before the first frame update

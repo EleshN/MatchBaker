@@ -21,6 +21,7 @@ public class InputManager : MonoBehaviour
     private InputAction _jump;
     private InputAction _anyInput;
     private InputAction _click;
+    private InputAction _rightClick;
     [Header("Menu Actions")]
     private InputAction _menuSelect;
     //Negative option on the menu
@@ -46,6 +47,9 @@ public class InputManager : MonoBehaviour
     public bool MenuBackInput { get; private set; }
 
     public bool ClickInput { get; private set; }
+    public bool ClickHeld { get; private set; }
+    public bool RightClickInput { get; private set; }
+    public bool RightClickHeld { get; private set; }
 
     private void Awake()
     {
@@ -74,6 +78,7 @@ public class InputManager : MonoBehaviour
         _jump = _playerInput.actions["Jump"];
         _anyInput = _playerInput.actions["AnyKey"];
         _click = _playerInput.actions["Click"];
+        _rightClick = _playerInput.actions["RightClick"];
 
         _menuSelect = _playerInput.actions["Select"];
         _menuBack = _playerInput.actions["Deselect"];
@@ -97,7 +102,11 @@ public class InputManager : MonoBehaviour
         ProjectileAttackInput = _projectileAttack.WasPressedThisFrame();
 
         CheckInput = MoveInput.y > 0;
+
         ClickInput = _click.WasPressedThisFrame();
+        RightClickInput = _rightClick.WasPressedThisFrame();
+        ClickHeld = _click.IsPressed();
+        RightClickHeld = _rightClick.IsPressed();
 
         AnyInput = _anyInput.WasPressedThisFrame();
 
