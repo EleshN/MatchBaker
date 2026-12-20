@@ -18,6 +18,9 @@ public class DialogueTrigger : MonoBehaviour
     [SerializeField] UnityEvent invokeOnEnd;
     [SerializeField] UnityEvent invokeOnFinishAllDialogue;
 
+    private float _currCooldown;
+    private float Cooldown = .25f;
+
     /// <summary>
     /// Usually, dialogue just enables and disables player
     /// Sometimes, like with shopnpcs or certain cutscenes, you want to enable them later
@@ -27,7 +30,15 @@ public class DialogueTrigger : MonoBehaviour
 
     public void triggerAllDialogue()
     {
-        DialogueManager.instance.startDialogue(dialogue, this);
+        if (_currCooldown <= 0 && !DialogueManager.instance.InDialogue())
+        {
+            invokeOnStart?.Invoke();
+            if (sounds.Count > 0)
+            {
+                AudioManager.instance.playRandomSound(sounds, transform);
+            }
+            DialogueManager.instance.startDialogue(dialogue, this);
+        }
     }
 
     public void triggerDialogue(int x) // Only give manager a specific dialogue box
@@ -45,6 +56,16 @@ public class DialogueTrigger : MonoBehaviour
         DialogueManager.instance.startDialogue(d, this);
     }
 
+    void Update()
+    {
+        if (_currCooldown >= 0)
+        {
+            _currCooldown -= Time.deltaTime;
+        }
+    }
+
+
+
     public void triggerDialogue()
     {
         triggerDialogue(currentSentence + 1);
@@ -52,6 +73,7 @@ public class DialogueTrigger : MonoBehaviour
 
     public void endDialogue()
     {
+        _currCooldown = Cooldown;
         invokeOnEnd?.Invoke();
         if (currentSentence == dialogue.sentences.Length - 1)
         {

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
@@ -13,6 +14,10 @@ public class DialogueManager : MonoBehaviour
     //There fore we activate / deactivate this object to activate / deactivate everything
 
     private bool inuse = false;
+    public bool InDialogue()
+    {
+        return inuse;
+    }
     //private KeyCode next = KeyCode.Return;
 
     private Queue<string> sentences;
@@ -91,23 +96,10 @@ public class DialogueManager : MonoBehaviour
     }
 
     //Start dialogue 
-    public void startDialogue(Dialogue dialogue, DialogueTrigger newTrigger, string name)
-    {
-        TopDownPlayerMovement.DisableInputs();
-        if (currMinFrames <= 0)
-        {
-            box.gameObject.SetActive(true);
-            startDialogue(dialogue, newTrigger);
-        }
-        else
-        {
-            currentTrigger = newTrigger; //So we can re-enable the box
-            EndDialogue();
-        }
-    }
 
     public void startDialogue(Dialogue dialogue, DialogueTrigger newTrigger)
     {
+        TopDownPlayerMovement.DisableInputs();
         if (currMinFrames <= 0)
         //If we are in a cutscene, don't worry about  dialogue getting triggered too fast.
         //This is because we have more control over when it happens

@@ -297,6 +297,28 @@
                 },
                 {
                     "name": "",
+                    "id": "e6dc127f-d1b4-4372-a73d-1dce90db1d53",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "AnyKey",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "67c07ecd-c6ca-49ef-ba35-f9fa1f63d4e7",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "AnyKey",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "c4c1fb12-4f2c-47a8-a3d7-fa825b9ee0b3",
                     "path": "<Mouse>/leftButton",
                     "interactions": "",
