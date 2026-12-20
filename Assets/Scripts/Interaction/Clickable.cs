@@ -14,6 +14,15 @@ public class Clickable : MonoBehaviour
     [SerializeField]
     List<GameObject> EnableIfClickable;
 
+    bool trackingMouse = false;
+    float _currCooldown = 0; //Exists so clicking to drop item doesnt pick it right back up
+    float Cooldown = .5f;
+
+    private bool GetMouseClick()
+    {
+        return InputManager.instance.ClickInput;
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -28,17 +37,34 @@ public class Clickable : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        if (trackingMouse)
+        {
+            Vector3 mouseScreen = Input.mousePosition;
+            Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(mouseScreen);
+            transform.position = (Vector2)mouseWorld;
+            _currCooldown = Cooldown;
+            if (GetMouseClick())
+            {
+                RemoveTracking();
+            }
+        }
+        else if (_currCooldown >= 0)
+        {
+            _currCooldown -= Time.deltaTime;
+        }
     }
 
     public void MakeClickable()
     {
-        Debug.Log("Making clickable");
-        clickableNow = true;
-        myButton.enabled = true;
-        foreach (GameObject g in EnableIfClickable)
+        if (_currCooldown <= 0)
         {
-            g.SetActive(true);
+            Debug.Log("Making clickable");
+            clickableNow = true;
+            myButton.enabled = true;
+            foreach (GameObject g in EnableIfClickable)
+            {
+                g.SetActive(true);
+            }
         }
     }
 
@@ -51,5 +77,18 @@ public class Clickable : MonoBehaviour
         {
             g.SetActive(false);
         }
+    }
+
+    public void AttachToMouse()
+    {
+        TopDownPlayerMovement.DisableInputs();
+        trackingMouse = true;
+    }
+
+    public void RemoveTracking()
+    {
+        _currCooldown = Cooldown;
+        TopDownPlayerMovement.EnableInputs();
+        trackingMouse = false;
     }
 }

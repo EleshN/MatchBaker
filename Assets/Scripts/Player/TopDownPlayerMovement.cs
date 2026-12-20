@@ -10,17 +10,16 @@ public class TopDownPlayerMovement : MonoBehaviour
     }
     [SerializeField] public float HorizSpeed;
     [SerializeField] public float VertSpeed;
-    private bool AcceptInputs = true;
-    public void DisableInputs()
+    private static bool AcceptInputs = true;
+    public static void DisableInputs()
     {
         AcceptInputs = false;
     }
-    public void EnableInputs()
+    public static void EnableInputs()
     {
         AcceptInputs = true;
     }
     private Rigidbody2D _rb;
-
 
     // Start is called before the first frame update
     void Start()
