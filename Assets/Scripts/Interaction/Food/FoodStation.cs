@@ -18,12 +18,20 @@ public class FoodStation : Clickable
     public Food.FoodLevel TakeLevel;
 
     #region Clickable Methods
-    public void GivePlayerFood()
+    public bool GivePlayerFood()
+    {
+        return FoodManager.instance.GivePlayerFood(this);
+    }
+    public void GivePlayerFoodInv()
     {
         FoodManager.instance.GivePlayerFood(this);
     }
 
-    public void TakePlayerFood()
+    public bool TakePlayerFood()
+    {
+        return FoodManager.instance.TakePlayerFood(this);
+    }
+    public void TakePlayerFoodInv()
     {
         FoodManager.instance.TakePlayerFood(this);
     }
