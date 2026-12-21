@@ -1,18 +1,28 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
-
 public class Score : MonoBehaviour
 {
-    // Start is called before the first frame update
+
+    // this is buns sorgy
+    int score;
+    TextMeshProUGUI text;
+
     void Start()
     {
-        
+        text = GetComponent<TextMeshProUGUI>();
     }
 
     // Update is called once per frame
-    void Update()
+    public void AddScore(int points)
     {
-        
+        score += points;
+        text.SetText(score.ToString());
+    }
+
+    public int GetScore()
+    {
+        return score;
     }
 }

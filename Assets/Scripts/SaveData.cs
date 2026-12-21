@@ -84,7 +84,7 @@ public class SaveData : MonoBehaviour
 
     }
 
-    void Update()
+    void Update() //delete me pls
     {
         if (Input.GetKeyDown(KeyCode.U))
         {
