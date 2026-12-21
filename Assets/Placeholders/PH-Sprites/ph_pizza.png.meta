@@ -143,7 +143,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ph_pizza_0: 1555338075534072009
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

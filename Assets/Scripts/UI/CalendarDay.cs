@@ -12,7 +12,10 @@ public class CalendarDay : MonoBehaviour
     [SerializeField]
     private Image littleGuy;
 
-    private TextMeshProUGUI text;
+    [SerializeField]
+    private TextMeshProUGUI levelText;
+    [SerializeField]
+    private TextMeshProUGUI scoreText;
 
     [SerializeField]
     private Sprite openDoor;
@@ -42,18 +45,27 @@ public class CalendarDay : MonoBehaviour
         // uncomment when moving into main menu...
         // DontDestroyOnLoad(gameObject);
         door = GetComponent<Image>();
-        text = GetComponentInChildren<TextMeshProUGUI>();
-        text.SetText(level.ToString());
+        levelText.SetText(level.ToString());
         CheckOpen();
 
     }
 
     public void CheckOpen()
     {
-        this.open = SaveData.IsLevelCompleted(level);
+        LevelData ld = SaveData.GetLevelData();
+        open = ld.completed[level];
+        scoreText.SetText(ld.scores[level].ToString());
         door.sprite = open ? openDoor : closedDoor;
         littleGuy.gameObject.SetActive(open);
-        text.gameObject.SetActive(!open);
+        levelText.gameObject.SetActive(!open);
+        scoreText.gameObject.SetActive(open);
+    }
+
+    public void GoToLevel()
+    {
+        if (!open) return;
+        LevelLoader.instance.LoadScene("Level" + level.ToString());
+        
     }
 
     // make these buttons that call level loaders..
