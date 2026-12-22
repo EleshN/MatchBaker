@@ -10,14 +10,19 @@ public class ScriptableFood : ScriptableObject
         NONE,
         BURGER,
         CHOCCOOKIE, GINGCOOKIE, SUGARCOOKIE,
+        CUP,
         COCOA, TEA, EGGNOG,
+        MARSHCOCOA, MARSHTEA, MARSHEGGNOG,
+        CREAMCOCOA, CREAMTEA, CREAMEGGNOG,
+        CRUST,
+        BLUEBERRY, STRAWBERRY, PUMPKIN,
         BLUEPIE, STRAWPIE, PUMPPIE
     }
 
     public enum FoodLevel
     {
         NONE,
-        OVERCOOKED, RAW, COOKED, DECORATED
+        OVERCOOKED, RAW, COOKED
     }
     [SerializeField]
     public FoodType MyType;
@@ -28,8 +33,6 @@ public class ScriptableFood : ScriptableObject
     public Sprite CookedImage;
     [SerializeField]
     public Sprite OvercookedImage;
-    [SerializeField]
-    public Sprite DecoratedImage;
     [SerializeField]
     public string FoodName;
 
@@ -43,8 +46,6 @@ public class ScriptableFood : ScriptableObject
                 return CookedImage;
             case FoodLevel.OVERCOOKED:
                 return OvercookedImage;
-            case FoodLevel.DECORATED:
-                return DecoratedImage;
         }
         return CookedImage;
     }
