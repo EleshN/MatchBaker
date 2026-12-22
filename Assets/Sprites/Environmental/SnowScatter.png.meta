@@ -1,10 +1,16 @@
 fileFormatVersion: 2
-guid: a099d7b2d20c548d3847d683e2f555c6
+guid: 7030a1954738b4923a75defa89e46f7d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2041661234009450558
-    second: Stall2 Red Snow_0
+      213: 2812870539124124138
+    second: Snow Scatter_0
+  - first:
+      213: -1040043266865619661
+    second: Snow Scatter_1
+  - first:
+      213: 3613057618555731580
+    second: Snow Scatter_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +52,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -113,13 +119,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Stall2 Red Snow_0
+      name: Snow Scatter_0
       rect:
         serializedVersion: 2
-        x: 438
-        y: 567
-        width: 2275
-        height: 2331
+        x: 27
+        y: 193
+        width: 2244
+        height: 2061
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -127,8 +133,50 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2c75e23ccef8aa3e0800000000000000
-      internalID: -2041661234009450558
+      spriteID: ae9a7a32ad2590720800000000000000
+      internalID: 2812870539124124138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow Scatter_1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 1919
+        width: 414
+        height: 369
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d107fb8260191f0800000000000000
+      internalID: -1040043266865619661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow Scatter_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 959
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7e7803e2c8242230800000000000000
+      internalID: 3613057618555731580
       vertices: []
       indices: 
       edges: []
@@ -136,14 +184,17 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Snow Scatter_0: 2812870539124124138
+      Snow Scatter_1: -1040043266865619661
+      Snow Scatter_2: 3613057618555731580
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

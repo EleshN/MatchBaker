@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7b4f51b1e50ec47daa2f114ebaebb239
+guid: eadfd184f6b904a63a2c05106e33ca4e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -185936385564872021
-    second: Snow Pile 1_0
+      213: 8132237528642179027
+    second: tree shadow_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Snow Pile 1_0
+      name: tree shadow_0
       rect:
         serializedVersion: 2
-        x: 34
-        y: 38
-        width: 237
-        height: 203
+        x: 112
+        y: 114
+        width: 1373
+        height: 745
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -127,8 +127,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ba2f59ba7db6b6df0800000000000000
-      internalID: -185936385564872021
+      spriteID: 3df41d322f28bd070800000000000000
+      internalID: 8132237528642179027
       vertices: []
       indices: 
       edges: []
@@ -136,14 +136,15 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      tree shadow_0: 8132237528642179027
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

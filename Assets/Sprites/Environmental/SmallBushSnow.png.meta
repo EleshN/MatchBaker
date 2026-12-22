@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 44699524ef49e48ccb480b7be895b33e
+guid: a4b2e3fd0cd544273b5ca03d9619fe6d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7754582759987160648
-    second: Tree Snow_0
+      213: 755823285035871585
+    second: Small Bush Snow_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Tree Snow_0
+      name: Small Bush Snow_0
       rect:
         serializedVersion: 2
-        x: 243
-        y: 52
-        width: 1164
-        height: 1494
+        x: 88
+        y: 21
+        width: 344
+        height: 250
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -127,8 +127,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8b9d899b010326490800000000000000
-      internalID: -7754582759987160648
+      spriteID: 16d2881f5493d7a00800000000000000
+      internalID: 755823285035871585
       vertices: []
       indices: 
       edges: []
@@ -136,14 +136,15 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Small Bush Snow_0: 755823285035871585
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
