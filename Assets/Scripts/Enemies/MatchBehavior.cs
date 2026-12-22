@@ -29,7 +29,5 @@ public class MatchBehavior : MonoBehaviour
                 line.MoveLineForward();
             }
         }
-
-        
     }
 }
