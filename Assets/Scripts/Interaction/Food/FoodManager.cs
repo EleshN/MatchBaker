@@ -1,0 +1,103 @@
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class FoodManager : MonoBehaviour
+{
+    [SerializeField]
+    Food NullFood;
+    private Food leftFood;
+    private Food rightFood;
+
+    [SerializeField]
+    public SpriteRenderer leftSprite;
+    [SerializeField]
+    public SpriteRenderer rightSprite;
+
+    private Food.FoodLevel leftLevel;
+    private Food.FoodLevel rightLevel;
+
+    public static FoodManager instance;
+
+
+
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else if (instance != this)
+        {
+            Destroy(gameObject);
+        }
+
+        DontDestroyOnLoad(gameObject);
+        NullOut();
+    }
+
+    public bool GivePlayerFood(FoodStation source)
+    {
+        Debug.Log("Giving player food");
+        if (leftFood.MyType == Food.FoodType.NONE)
+        {
+            Debug.Log("Left hand taking food");
+            //Give it to the left one
+            leftFood = source.GiveFood;
+            leftSprite.sprite = leftFood.LevelToSprite(source.GiveLevel);
+            leftLevel = source.GiveLevel;
+            return true;
+        }
+        else if (rightFood.MyType == Food.FoodType.NONE)
+        {
+            Debug.Log("Right hand taking food");
+            rightFood = source.GiveFood;
+            rightSprite.sprite = rightFood.LevelToSprite(source.GiveLevel);
+            rightLevel = source.GiveLevel;
+            return true;
+        }
+        return false;
+    }
+
+    public bool TakePlayerFood(FoodStation source)
+    {
+        Debug.Log("Taking player food");
+        if (source.TakeFood == NullFood)
+        {
+            //Null take food is a trash can, discard all food.
+            Debug.Log("Trash can!");
+            NullOut();
+            return true;
+        }
+        else if (leftFood == source.TakeFood && leftLevel == source.TakeLevel)
+        {
+            Debug.Log("Left hand giving food");
+            //Give them the left food
+            leftFood = NullFood;
+            leftSprite.sprite = NullFood.CookedImage;
+            leftLevel = Food.FoodLevel.NONE;
+            return true;
+        }
+        else if (rightFood == source.TakeFood && rightLevel == source.TakeLevel)
+        {
+            Debug.Log("right hand givings food");
+            rightFood = NullFood;
+            rightSprite.sprite = NullFood.CookedImage;
+            rightLevel = Food.FoodLevel.NONE;
+            return true;
+        }
+        return false;
+    }
+
+    private void NullOut()
+    {
+        leftFood = NullFood;
+        rightFood = NullFood;
+        leftSprite.sprite = NullFood.CookedImage;
+        rightSprite.sprite = NullFood.CookedImage;
+        leftLevel = Food.FoodLevel.NONE;
+        rightLevel = Food.FoodLevel.NONE;
+    }
+
+}
