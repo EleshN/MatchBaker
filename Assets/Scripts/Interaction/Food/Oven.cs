@@ -65,7 +65,7 @@ public class Oven : Clickable
                 if (_currCookTime > MinCookTime)
                 {
                     timeTracker.fillRect.GetComponent<Image>().color = Color.green;
-                    Giver.GiveLevel = Food.FoodLevel.COOKED;
+                    Giver.GiveLevel = ScriptableFood.FoodLevel.COOKED;
                 }
             }
             else if (timeTracker.fillRect.GetComponent<Image>().color == Color.green)
@@ -81,7 +81,7 @@ public class Oven : Clickable
                 {
                     myImg.sprite = BurningSprite;
                     timeTracker.fillRect.GetComponent<Image>().color = Color.red;
-                    Giver.GiveLevel = Food.FoodLevel.OVERCOOKED;
+                    Giver.GiveLevel = ScriptableFood.FoodLevel.OVERCOOKED;
                 }
             }
         }
@@ -114,7 +114,7 @@ public class Oven : Clickable
                     _currentState = OvenState.COOKING;
                     _currCookTime = 0;
                     myImg.sprite = CookingSprite;
-                    Giver.GiveLevel = Food.FoodLevel.RAW;
+                    Giver.GiveLevel = ScriptableFood.FoodLevel.RAW;
                     timeTracker.gameObject.SetActive(true);
                     timeTracker.value = 0;
                     timeTracker.fillRect.GetComponent<Image>().color = Color.yellow;

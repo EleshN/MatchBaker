@@ -6,17 +6,17 @@ using UnityEngine;
 public class FoodManager : MonoBehaviour
 {
     [SerializeField]
-    Food NullFood;
-    private Food leftFood;
-    private Food rightFood;
+    ScriptableFood NullFood;
+    private ScriptableFood leftFood;
+    private ScriptableFood rightFood;
 
     [SerializeField]
     public SpriteRenderer leftSprite;
     [SerializeField]
     public SpriteRenderer rightSprite;
 
-    private Food.FoodLevel leftLevel;
-    private Food.FoodLevel rightLevel;
+    private ScriptableFood.FoodLevel leftLevel;
+    private ScriptableFood.FoodLevel rightLevel;
 
     public static FoodManager instance;
 
@@ -40,7 +40,7 @@ public class FoodManager : MonoBehaviour
     public bool GivePlayerFood(FoodStation source)
     {
         Debug.Log("Giving player food");
-        if (leftFood.MyType == Food.FoodType.NONE)
+        if (leftFood.MyType == ScriptableFood.FoodType.NONE)
         {
             Debug.Log("Left hand taking food");
             //Give it to the left one
@@ -49,7 +49,7 @@ public class FoodManager : MonoBehaviour
             leftLevel = source.GiveLevel;
             return true;
         }
-        else if (rightFood.MyType == Food.FoodType.NONE)
+        else if (rightFood.MyType == ScriptableFood.FoodType.NONE)
         {
             Debug.Log("Right hand taking food");
             rightFood = source.GiveFood;
@@ -76,7 +76,7 @@ public class FoodManager : MonoBehaviour
             //Give them the left food
             leftFood = NullFood;
             leftSprite.sprite = NullFood.CookedImage;
-            leftLevel = Food.FoodLevel.NONE;
+            leftLevel = ScriptableFood.FoodLevel.NONE;
             return true;
         }
         else if (rightFood == source.TakeFood && rightLevel == source.TakeLevel)
@@ -84,7 +84,7 @@ public class FoodManager : MonoBehaviour
             Debug.Log("right hand givings food");
             rightFood = NullFood;
             rightSprite.sprite = NullFood.CookedImage;
-            rightLevel = Food.FoodLevel.NONE;
+            rightLevel = ScriptableFood.FoodLevel.NONE;
             return true;
         }
         return false;
@@ -96,8 +96,8 @@ public class FoodManager : MonoBehaviour
         rightFood = NullFood;
         leftSprite.sprite = NullFood.CookedImage;
         rightSprite.sprite = NullFood.CookedImage;
-        leftLevel = Food.FoodLevel.NONE;
-        rightLevel = Food.FoodLevel.NONE;
+        leftLevel = ScriptableFood.FoodLevel.NONE;
+        rightLevel = ScriptableFood.FoodLevel.NONE;
     }
 
 }
