@@ -30,7 +30,7 @@ public class Oven : Clickable
     [SerializeField] float MaxCookTime;
     [SerializeField] Slider timeTracker;
     [SerializeField] FoodStation Giver;
-    [SerializeField] FoodStation Taker;
+    [SerializeField] List<FoodStation> Takers;
     [SerializeField] Color orange;
     [SerializeField] Sprite EmptySprite;
     [SerializeField] Sprite CookingSprite;
@@ -109,19 +109,20 @@ public class Oven : Clickable
             else if (_currentState == OvenState.EMPTY)
             {
                 //Deposit food in
-                if (Taker.TakePlayerFood())
+                foreach (FoodStation fs in Takers)
                 {
-                    _currentState = OvenState.COOKING;
-                    _currCookTime = 0;
-                    myImg.sprite = CookingSprite;
-                    Giver.GiveLevel = ScriptableFood.FoodLevel.RAW;
-                    timeTracker.gameObject.SetActive(true);
-                    timeTracker.value = 0;
-                    timeTracker.fillRect.GetComponent<Image>().color = Color.yellow;
-                }
-                else
-                {
-                    Debug.Log("Failed to take");
+                    if (fs.TakePlayerFood())
+                    {
+                        _currentState = OvenState.COOKING;
+                        _currCookTime = 0;
+                        myImg.sprite = CookingSprite;
+                        Giver.GiveLevel = ScriptableFood.FoodLevel.RAW;
+                        Giver.GiveFood = fs.TakeFood;
+                        timeTracker.gameObject.SetActive(true);
+                        timeTracker.value = 0;
+                        timeTracker.fillRect.GetComponent<Image>().color = Color.yellow;
+                        break;
+                    }
                 }
             }
         }

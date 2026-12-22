@@ -73,10 +73,23 @@ public class FoodManager : MonoBehaviour
         else if (leftFood == source.TakeFood && leftLevel == source.TakeLevel)
         {
             Debug.Log("Left hand giving food");
-            //Give them the left food
-            leftFood = NullFood;
-            leftSprite.sprite = NullFood.CookedImage;
-            leftLevel = ScriptableFood.FoodLevel.NONE;
+            //Give them the left food, right food becomes left food for visual purposes
+            if (rightFood != NullFood)
+            {
+                Debug.Log("Left hand giving food, right food going to left hand");
+                leftFood = rightFood;
+                leftSprite.sprite = rightSprite.sprite;
+                leftLevel = rightLevel;
+                rightFood = NullFood;
+                rightSprite.sprite = NullFood.CookedImage;
+                rightLevel = ScriptableFood.FoodLevel.NONE;
+            }
+            else
+            {
+                leftFood = NullFood;
+                leftSprite.sprite = NullFood.CookedImage;
+                leftLevel = ScriptableFood.FoodLevel.NONE;
+            }
             return true;
         }
         else if (rightFood == source.TakeFood && rightLevel == source.TakeLevel)
