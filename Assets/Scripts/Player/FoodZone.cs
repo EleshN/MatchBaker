@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class FoodZone : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class FoodZone : MonoBehaviour
     public float ExpandSpeed;
     [SerializeField]
     public Vector2 maxScale;
+
+    UnityEvent<Food> bait;
 
     private bool GetRightClickHeld()
     {
@@ -25,6 +28,8 @@ public class FoodZone : MonoBehaviour
         mySprite = GetComponent<SpriteRenderer>();
         myCollider.enabled = false;
         mySprite.enabled = false;
+
+        bait = new UnityEvent<Food>();
     }
 
     // Update is called once per frame
@@ -59,9 +64,10 @@ public class FoodZone : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        Food placeholderFood = new Food();
         if (collision.GetComponent<FoodSmeller>())
         {
-            collision.GetComponent<FoodSmeller>().InvokeMe();
+            collision.GetComponent<FoodSmeller>().InvokeMe(placeholderFood);
         }
     }
 }

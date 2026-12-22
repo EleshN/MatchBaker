@@ -1,0 +1,143 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Dynamic;
+using UnityEngine;
+
+public class CustomerBehavior : MonoBehaviour
+{
+    Food favoriteFood;
+
+    [SerializeField]
+    float speed = 2f;
+
+    [SerializeField]
+    Vector2 walkTime = new Vector2(0.5f, 1f);
+
+    [SerializeField]
+    Vector2 waitTime = new Vector2(1f, 2f);
+
+    [SerializeField]
+    float baitedSpeedMultiplier = 1.5f;
+
+    [SerializeField]
+    float minFollowDistance = 1f;
+
+    TopDownPlayerMovement player;
+
+    enum CustomerState
+    {
+        WANDERING,
+        BAITED,
+        IN_LINE,
+        SERVED,
+        MATCHED
+    }
+
+    CustomerState state;
+
+    bool isWalking;
+    Vector2 walkDirection;
+    float wanderStateTimer;
+    Vector3 wanderOrigin;
+    Vector3 lineTarget;
+
+
+    void Awake()
+    {
+        state = CustomerState.WANDERING;
+        wanderOrigin = transform.position;
+        player = FindFirstObjectByType<TopDownPlayerMovement>();
+
+        favoriteFood = new Food();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        switch (state) {
+            case CustomerState.WANDERING:
+                wanderStateTimer -= Time.deltaTime;
+                if (wanderStateTimer <= 0f)
+                {
+                    isWalking = !isWalking;
+                    if (isWalking)
+                    {
+                        walkDirection = Random.insideUnitCircle.normalized;
+                        wanderStateTimer = Random.Range(walkTime.x, walkTime.y);
+                    }
+                    else
+                    {
+                        wanderStateTimer = Random.Range(waitTime.x, waitTime.y);
+                    }
+                }
+
+                if (isWalking)
+                {
+                    Vector3 wanderOffset = transform.position + (Vector3)(walkDirection * speed * Time.deltaTime) - wanderOrigin;
+                    transform.position = wanderOrigin + wanderOffset;
+                }
+                break;
+            case CustomerState.BAITED:
+                Vector3 toPlayer = player.transform.position - transform.position;
+                if (toPlayer.magnitude > minFollowDistance)
+                {
+                    transform.position += toPlayer.normalized * speed * baitedSpeedMultiplier * Time.deltaTime;
+                }
+                break;
+            case CustomerState.IN_LINE:
+                transform.position = Vector3.MoveTowards(transform.position, lineTarget, speed * Time.deltaTime);
+                break;
+            case CustomerState.SERVED:
+                // TODO: currently being served. have some sort of timer that
+                // determines whether 
+                break;
+            case CustomerState.MATCHED:
+                // TODO: idk maybe stand off to the side or something? or walk
+                // off screen
+                break;
+        }
+    }
+
+    public void EnterLine(Vector3 target)
+    {
+        state = CustomerState.IN_LINE;
+        lineTarget = target;
+    }
+
+    public void AdvanceInLine(Vector3 offset)
+    {
+        lineTarget += offset;
+    }
+
+    public void ServeWithDelay(float delay)
+    {
+        Invoke("Serve", delay);
+    }
+
+    public void Serve()
+    {
+        state = CustomerState.SERVED;
+    }
+
+    public bool IsServed()
+    {
+        return state == CustomerState.SERVED;
+    }
+
+    public void Match()
+    {
+        state = CustomerState.MATCHED;
+        Destroy(gameObject);
+    }
+
+    public void OnSmellFood(Food food)
+    {
+        if (state == CustomerState.WANDERING && food == favoriteFood)
+        {
+            state = CustomerState.BAITED;
+        }
+    }
+
+    // TODO: maybe remove baited state when really far away from player
+    // (or maybe there's some other way to do this)
+}
