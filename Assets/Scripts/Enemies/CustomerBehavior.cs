@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class CustomerBehavior : MonoBehaviour
 {
-    Food favoriteFood;
+    ScriptableFood.FoodType favoriteFood;
 
     [SerializeField]
     float speed = 2f;
@@ -48,7 +48,7 @@ public class CustomerBehavior : MonoBehaviour
         wanderOrigin = transform.position;
         player = FindFirstObjectByType<TopDownPlayerMovement>();
 
-        favoriteFood = new Food();
+        favoriteFood = ScriptableFood.RandomFoodType();
     }
 
     // Update is called once per frame
@@ -130,9 +130,9 @@ public class CustomerBehavior : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void OnSmellFood(Food food)
+    public void OnSmellFood(ScriptableFood food)
     {
-        if (state == CustomerState.WANDERING && food == favoriteFood)
+        if (state == CustomerState.WANDERING && food.MyType == favoriteFood)
         {
             state = CustomerState.BAITED;
         }
