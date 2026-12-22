@@ -167,7 +167,9 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ph_oven_burn copy_0: -7707807904085158530
+      ph_oven_burn copy_1: -5222944703379981100
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
