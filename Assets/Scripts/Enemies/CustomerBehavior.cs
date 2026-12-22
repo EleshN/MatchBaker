@@ -1,11 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
 using UnityEngine;
 
-public class Customer : MonoBehaviour
+public class CustomerBehavior : MonoBehaviour
 {
-    [SerializeField]
-    GameObject favoriteItem;
+    Food favoriteFood;
 
     [SerializeField]
     float speed = 2f;
@@ -19,9 +19,12 @@ public class Customer : MonoBehaviour
     [SerializeField]
     float baitedSpeedMultiplier = 1.5f;
 
-    GameObject player;
+    [SerializeField]
+    float minFollowDistance = 1f;
 
-    enum EnemyState
+    TopDownPlayerMovement player;
+
+    enum CustomerState
     {
         WANDERING,
         BAITED,
@@ -30,7 +33,7 @@ public class Customer : MonoBehaviour
         MATCHED
     }
 
-    EnemyState state;
+    CustomerState state;
 
     bool isWalking;
     Vector2 walkDirection;
@@ -41,16 +44,18 @@ public class Customer : MonoBehaviour
 
     void Awake()
     {
-        state = EnemyState.WANDERING;
+        state = CustomerState.WANDERING;
         wanderOrigin = transform.position;
-        player = GameObject.Find("Player");
+        player = FindFirstObjectByType<TopDownPlayerMovement>();
+
+        favoriteFood = new Food();
     }
 
     // Update is called once per frame
     void Update()
     {
         switch (state) {
-            case EnemyState.WANDERING:
+            case CustomerState.WANDERING:
                 wanderStateTimer -= Time.deltaTime;
                 if (wanderStateTimer <= 0f)
                 {
@@ -72,18 +77,21 @@ public class Customer : MonoBehaviour
                     transform.position = wanderOrigin + wanderOffset;
                 }
                 break;
-            case EnemyState.BAITED:
+            case CustomerState.BAITED:
                 Vector3 toPlayer = player.transform.position - transform.position;
-                transform.position += toPlayer.normalized * speed * baitedSpeedMultiplier * Time.deltaTime;
+                if (toPlayer.magnitude > minFollowDistance)
+                {
+                    transform.position += toPlayer.normalized * speed * baitedSpeedMultiplier * Time.deltaTime;
+                }
                 break;
-            case EnemyState.IN_LINE:
+            case CustomerState.IN_LINE:
                 transform.position = Vector3.MoveTowards(transform.position, lineTarget, speed * Time.deltaTime);
                 break;
-            case EnemyState.SERVED:
+            case CustomerState.SERVED:
                 // TODO: currently being served. have some sort of timer that
                 // determines whether 
                 break;
-            case EnemyState.MATCHED:
+            case CustomerState.MATCHED:
                 // TODO: idk maybe stand off to the side or something? or walk
                 // off screen
                 break;
@@ -92,7 +100,7 @@ public class Customer : MonoBehaviour
 
     public void EnterLine(Vector3 target)
     {
-        state = EnemyState.IN_LINE;
+        state = CustomerState.IN_LINE;
         lineTarget = target;
     }
 
@@ -101,17 +109,32 @@ public class Customer : MonoBehaviour
         lineTarget += offset;
     }
 
-    public void Serve()
+    public void ServeWithDelay(float delay)
     {
-        state = EnemyState.SERVED;
+        Invoke("Serve", delay);
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    public void Serve()
     {
-        // TODO: only get baited if favorite item matches player's item
-        if (state == EnemyState.WANDERING && other.gameObject == player)
+        state = CustomerState.SERVED;
+    }
+
+    public bool IsServed()
+    {
+        return state == CustomerState.SERVED;
+    }
+
+    public void Match()
+    {
+        state = CustomerState.MATCHED;
+        Destroy(gameObject);
+    }
+
+    public void OnSmellFood(Food food)
+    {
+        if (state == CustomerState.WANDERING && food == favoriteFood)
         {
-            state = EnemyState.BAITED;
+            state = CustomerState.BAITED;
         }
     }
 

@@ -1,10 +1,11 @@
 using System.Collections.Generic;
+using System.Dynamic;
 using UnityEngine;
 
 public class LineBehavior : MonoBehaviour
 {
     [SerializeField]
-    Customer customerPrefab;
+    CustomerBehavior customerPrefab;
 
     [SerializeField]
     int startingCustomerCount = 3;
@@ -12,7 +13,13 @@ public class LineBehavior : MonoBehaviour
     [SerializeField]
     Vector3 offset;
 
-    Queue<Customer> line = new Queue<Customer>();
+    // need to wait until front of the line actually moves to the front of the
+    // line before switching its state to SERVED
+    // this is not the right way to do this but im lazy
+    [SerializeField]
+    readonly float frontLineDelayTime = 4f;
+
+    Queue<CustomerBehavior> line = new Queue<CustomerBehavior>();
 
     void Start()
     {
@@ -21,10 +28,15 @@ public class LineBehavior : MonoBehaviour
         Vector3 position = transform.position;
         for (int i = 0; i < startingCustomerCount; i++)
         {
-            Customer customer = Instantiate(customerPrefab, position, Quaternion.identity);
+            CustomerBehavior customer = Instantiate(customerPrefab, position, Quaternion.identity);
             line.Enqueue(customer);
             customer.EnterLine(position);
             position -= offset;
+        }
+
+        if (line.Count > 0)
+        {
+            line.Peek().Serve();
         }
     }
 
@@ -35,12 +47,16 @@ public class LineBehavior : MonoBehaviour
             return;
         }
 
-        Customer front = line.Dequeue();
-        front.Serve();
+        line.Dequeue();
 
-        foreach (Customer customer in line)
+        foreach (CustomerBehavior customer in line)
         {
             customer.AdvanceInLine(offset);
+        }
+
+        if (line.Count > 0)
+        {
+            line.Peek().ServeWithDelay(frontLineDelayTime);
         }
     }
 }

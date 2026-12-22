@@ -6,11 +6,11 @@ using UnityEngine.Events;
 public class FoodSmeller : MonoBehaviour
 {
     [SerializeField]
-    UnityEvent ToInvoke;
+    UnityEvent<Food> ToInvoke;
 
-    public void InvokeMe()
+    public void InvokeMe(Food food)
     {
-        ToInvoke?.Invoke();
+        ToInvoke?.Invoke(food);
     }
 
 }
