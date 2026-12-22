@@ -8,14 +8,14 @@ using UnityEngine;
 public class FoodStation : Clickable
 {
     [SerializeField]
-    public Food GiveFood;
+    public ScriptableFood GiveFood;
     [SerializeField]
-    public Food.FoodLevel GiveLevel;
+    public ScriptableFood.FoodLevel GiveLevel;
 
     [SerializeField]
-    public Food TakeFood;
+    public ScriptableFood TakeFood;
     [SerializeField]
-    public Food.FoodLevel TakeLevel;
+    public ScriptableFood.FoodLevel TakeLevel;
 
     #region Clickable Methods
     public bool GivePlayerFood()

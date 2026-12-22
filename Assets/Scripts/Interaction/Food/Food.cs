@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu]
-public class Food : ScriptableObject
+public class ScriptableFood : ScriptableObject
 {
     public enum FoodType
     {
@@ -28,7 +28,7 @@ public class Food : ScriptableObject
     [SerializeField]
     public string FoodName;
 
-    public Sprite LevelToSprite(Food.FoodLevel level)
+    public Sprite LevelToSprite(ScriptableFood.FoodLevel level)
     {
         switch (level)
         {
