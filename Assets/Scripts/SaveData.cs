@@ -17,7 +17,7 @@ public class SaveData : MonoBehaviour
     private static bool dirty = true;
 
     public static LevelData levelData;
-    private static int levelCount = 10;
+    private static int levelCount = 12;
 
     
 
@@ -91,6 +91,10 @@ public class SaveData : MonoBehaviour
             CompleteLevel(0, 67);
             CompleteLevel(1, 420);
             Debug.Log("straight ws");
+        }
+        if (Input.GetKeyDown(KeyCode.W))
+        {
+            ResetLevelCompletion();
         }
     }
 

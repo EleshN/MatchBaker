@@ -53,12 +53,19 @@ public class CalendarDay : MonoBehaviour
     public void CheckOpen()
     {
         LevelData ld = SaveData.GetLevelData();
+        bool changed = open != ld.completed[level];
         open = ld.completed[level];
         scoreText.SetText(ld.scores[level].ToString());
         door.sprite = open ? openDoor : closedDoor;
         littleGuy.gameObject.SetActive(open);
         levelText.gameObject.SetActive(!open);
         scoreText.gameObject.SetActive(open);
+
+        // play after the score object is active; Animation won't play on an inactive GameObject
+        if (changed && open)
+        {
+            scoreText.GetComponent<Animation>().Play("Whomp");
+        }
     }
 
     public void GoToLevel()
