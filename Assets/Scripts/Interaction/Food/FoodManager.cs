@@ -100,4 +100,17 @@ public class FoodManager : MonoBehaviour
         rightLevel = ScriptableFood.FoodLevel.NONE;
     }
 
+    public int HowManyFoods()
+    {
+        int toReturn = 0;
+        if (leftFood != NullFood)
+        {
+            toReturn++;
+        }
+        if (rightFood != NullFood)
+        {
+            toReturn++;
+        }
+        return toReturn;
+    }
 }
