@@ -90,6 +90,26 @@ public class FoodManager : MonoBehaviour
         return false;
     }
 
+    public ScriptableFood GetLeftFood()
+    {
+        return leftFood;
+    }
+
+    public ScriptableFood GetRightFood()
+    {
+        return rightFood;
+    }
+
+    public ScriptableFood.FoodLevel GetLeftLevel()
+    {
+        return leftLevel;
+    }
+
+    public ScriptableFood.FoodLevel GetRightLevel()
+    {
+        return rightLevel;
+    }
+
     private void NullOut()
     {
         leftFood = NullFood;

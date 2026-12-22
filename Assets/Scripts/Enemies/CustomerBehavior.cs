@@ -130,12 +130,18 @@ public class CustomerBehavior : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void OnSmellFood(ScriptableFood food)
+    public void OnSmellFood(ScriptableFood leftFood, ScriptableFood.FoodLevel leftLevel, ScriptableFood rightFood, ScriptableFood.FoodLevel rightLevel)
     {
-        if (state == CustomerState.WANDERING && food.MyType == favoriteFood)
+        if (state == CustomerState.WANDERING && (CanBaitCustomer(leftFood, leftLevel) || CanBaitCustomer(rightFood, rightLevel)))
         {
             state = CustomerState.BAITED;
         }
+    }
+
+    bool CanBaitCustomer(ScriptableFood food, ScriptableFood.FoodLevel level)
+    {
+        bool undercookedOrOvercooked = level == ScriptableFood.FoodLevel.RAW || level == ScriptableFood.FoodLevel.OVERCOOKED;
+        return food.MyType == favoriteFood && !undercookedOrOvercooked;
     }
 
     // TODO: maybe remove baited state when really far away from player

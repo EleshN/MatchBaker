@@ -143,7 +143,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Snow Tile_0: 4145735236506079387
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

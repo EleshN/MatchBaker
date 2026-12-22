@@ -143,7 +143,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Path Turn TR_0: 5820045088488525098
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
