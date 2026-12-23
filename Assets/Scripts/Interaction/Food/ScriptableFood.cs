@@ -8,7 +8,15 @@ public class ScriptableFood : ScriptableObject
     public enum FoodType
     {
         NONE,
-        BURGER, COCOA, PIE
+        BURGER,
+        CHOCCOOKIE, GINGCOOKIE, SUGARCOOKIE,
+        CUP,
+        COCOA, TEA, EGGNOG,
+        MARSHCOCOA, MARSHTEA, MARSHEGGNOG,
+        CREAMCOCOA, CREAMTEA, CREAMEGGNOG,
+        CRUST,
+        BLUEBERRY, STRAWBERRY, PUMPKIN,
+        BLUEPIE, STRAWPIE, PUMPPIE
     }
 
     public enum FoodLevel
