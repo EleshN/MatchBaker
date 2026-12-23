@@ -23,7 +23,20 @@ public class FoodManager : MonoBehaviour
     [SerializeField] Sound popSound;
     [SerializeField] Sound trashSound;
 
+    static List<ScriptableFood.FoodType> CookedTypes =
+    new List<ScriptableFood.FoodType>{
+        ScriptableFood.FoodType.CHOCCOOKIE,
+        ScriptableFood.FoodType.GINGCOOKIE,
+        ScriptableFood.FoodType.SUGARCOOKIE,
+        ScriptableFood.FoodType.BLUEPIE,
+        ScriptableFood.FoodType.PUMPPIE,
+        ScriptableFood.FoodType.STRAWPIE
+    };
 
+    public static bool IsCookedFood(ScriptableFood.FoodType food)
+    {
+        return CookedTypes.Contains(food);
+    }
 
     private void Awake()
     {
@@ -151,5 +164,27 @@ public class FoodManager : MonoBehaviour
             toReturn++;
         }
         return toReturn;
+    }
+
+    public bool HasFood(ScriptableFood.FoodType whichFood)
+    {
+        if (leftFood.MyType == whichFood || rightFood.MyType == whichFood)
+        {
+            if (FoodManager.IsCookedFood(whichFood))
+            {
+                if (
+                    (leftFood.MyType == whichFood && leftLevel == ScriptableFood.FoodLevel.COOKED) ||
+                    (rightFood.MyType == whichFood && rightLevel == ScriptableFood.FoodLevel.COOKED)
+                )
+                {
+                    return true;
+                }
+            }
+            else
+            {
+                return true;
+            }
+        }
+        return false;
     }
 }

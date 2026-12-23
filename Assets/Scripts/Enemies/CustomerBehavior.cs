@@ -5,7 +5,8 @@ using UnityEngine;
 
 public class CustomerBehavior : MonoBehaviour
 {
-    ScriptableFood.FoodType favoriteFood;
+    [SerializeField]
+    ScriptableFood favoriteFood;
 
     // for testing
     [SerializeField]
@@ -25,6 +26,11 @@ public class CustomerBehavior : MonoBehaviour
 
     [SerializeField]
     float minFollowDistance = 1f;
+
+    [SerializeField]
+    GameObject ThoughtBubble;
+    [SerializeField]
+    GameObject ThoughtbubbleFood;
 
     TopDownPlayerMovement player;
 
@@ -66,13 +72,18 @@ public class CustomerBehavior : MonoBehaviour
             col.isTrigger = true;
         }
 
-        favoriteFood = ScriptableFood.RandomFoodType();
+    }
+
+    void Start()
+    {
+        CalibrateThoughtSprite();
     }
 
     // Update is called once per frame
     void Update()
     {
-        switch (state) {
+        switch (state)
+        {
             case CustomerState.WANDERING:
                 wanderStateTimer -= Time.deltaTime;
                 if (wanderStateTimer <= 0f)
@@ -94,6 +105,8 @@ public class CustomerBehavior : MonoBehaviour
                     Vector3 wanderOffset = transform.position + (Vector3)(walkDirection * speed * Time.deltaTime) - wanderOrigin;
                     transform.position = wanderOrigin + wanderOffset;
                 }
+
+                CalibrateThoughtSprite();
                 break;
             case CustomerState.BAITED:
                 Vector3 toPlayer = player.transform.position - transform.position;
@@ -173,7 +186,22 @@ public class CustomerBehavior : MonoBehaviour
     bool CanBaitCustomer(ScriptableFood food, ScriptableFood.FoodLevel level)
     {
         bool undercookedOrOvercooked = level == ScriptableFood.FoodLevel.RAW || level == ScriptableFood.FoodLevel.OVERCOOKED;
-        return food.MyType != ScriptableFood.FoodType.NONE && food.MyType == favoriteFood && !undercookedOrOvercooked;
+        return food.MyType != ScriptableFood.FoodType.NONE && food.MyType == favoriteFood.MyType && !undercookedOrOvercooked;
+    }
+
+    public void CalibrateThoughtSprite()
+    {
+        if (FoodManager.instance.HasFood(favoriteFood.MyType))
+        {
+            ThoughtBubble.SetActive(true);
+            ThoughtbubbleFood.GetComponent<SpriteRenderer>().sprite = favoriteFood.CookedImage;
+            ThoughtbubbleFood.SetActive(true);
+        }
+        else
+        {
+            ThoughtBubble.SetActive(false);
+            ThoughtBubble.SetActive(false);
+        }
     }
 
     // TODO: maybe remove baited state when really far away from player
