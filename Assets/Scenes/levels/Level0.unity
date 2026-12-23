@@ -3034,6 +3034,7 @@ MonoBehaviour:
   - {fileID: 2600365738142469077, guid: 0c933dd76af84eb8b7dd7132c95d2baa, type: 3}
   - {fileID: 7202697932514508882, guid: 5d6d6d12c4224dcb8dc08d1f29c0563c, type: 3}
   offset: {x: 4, y: 0, z: 0}
+  emptyLineEndDelay: 0
   LineMembers: 0000000003000000
   BetrothedNPCs: 0500000002000000
   BetrothedFoods:
@@ -4528,6 +4529,67 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3516491161691362127, guid: f14ad23efe9394c8191d0e4c5d4df254, type: 3}
   m_PrefabInstance: {fileID: 824032012}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &870415837
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1464567937404994848, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
+      propertyPath: levelTimer
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 5577270190211934564, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
+      propertyPath: m_Name
+      value: LevelTimer
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683658111534376926, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683658111534376926, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683658111534376926, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683658111534376926, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683658111534376926, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683658111534376926, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683658111534376926, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683658111534376926, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683658111534376926, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683658111534376926, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7052d33d8771f4068a597d2dc57ee97b, type: 3}
 --- !u!1001 &887415332
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12052,6 +12114,23 @@ Transform:
   - {fileID: 1215744502}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1844344066
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8688716123673895880, guid: 6eb223d10ceef4493a9cdb675e86ad11, type: 3}
+      propertyPath: m_Name
+      value: LevelLoader
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6eb223d10ceef4493a9cdb675e86ad11, type: 3}
 --- !u!1001 &1897629557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14197,3 +14276,5 @@ SceneRoots:
   - {fileID: 1969855509}
   - {fileID: 100170918}
   - {fileID: 1775662437}
+  - {fileID: 870415837}
+  - {fileID: 1844344066}
