@@ -10626,19 +10626,19 @@ MonoBehaviour:
   BurningSprite: {fileID: 21300000, guid: 709d5eb5ff76f4e599a0a261043d4ec3, type: 3}
   myImg: {fileID: 377699797724729678}
   fireSound:
-    clip: {fileID: 0}
-    volume: 0.5
+    clip: {fileID: 8300000, guid: 4ea310904c0394eb69546cec832a49e4, type: 3}
+    volume: 0.294
     pitch: 1
     loop: 0
     useProximity: 0
   dingSound:
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 7c221c861ffc84222bb3bc53d40b35f3, type: 3}
     volume: 0.5
     pitch: 1
     loop: 0
     useProximity: 0
   tickSound:
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 403336f3e1cba409384e209b96fabd2c, type: 3}
     volume: 0.5
     pitch: 1
     loop: 0

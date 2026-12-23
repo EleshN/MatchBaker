@@ -263,7 +263,13 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      dialogue_box_0: 314725746338704250
+      dialogue_box_1: -2548255888982529342
+      dialogue_box_2: 540234496075456319
+      dialogue_box_3: -3032472741127057895
+      dialogue_box_4: -2053268614864224156
+      dialogue_box_5: -3892828829565649686
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
