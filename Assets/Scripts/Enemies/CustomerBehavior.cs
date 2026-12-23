@@ -34,6 +34,13 @@ public class CustomerBehavior : MonoBehaviour
     GameObject ThoughtBubble;
     [SerializeField]
     GameObject ThoughtbubbleFood;
+    float mwahWiggleDistance = 0.15f;
+
+    [SerializeField]
+    float mwahWiggleFrequency = 3f;
+
+    [SerializeField]
+    float matchedWalkTime = 4f;
 
     TopDownPlayerMovement player;
 
@@ -63,12 +70,33 @@ public class CustomerBehavior : MonoBehaviour
     [SerializeField]//Has clickable, box collider 2d, dialogue trigger
     //Starts disabled
     GameObject DialogueClickSystem;
+    Vector3 mwahSpot;
+    float mwahApproachSpeed;
+    float mwahFacing;
+    bool mwahArrived;
+    float mwahTimer;
+    Vector3 matchedDirection;
+
+    static readonly int StandAnim = Animator.StringToHash("Stand");
+    static readonly int WalkAnim = Animator.StringToHash("Walk");
+    const float MoveEpsilon = 0.0001f;
+
+    Animator animator;
+    SpriteRenderer spriteRenderer;
+    Vector3 lastPosition;
+    int currentAnim;
+
 
     void Awake()
     {
         state = CustomerState.WANDERING;
         wanderOrigin = transform.position;
         player = FindFirstObjectByType<TopDownPlayerMovement>();
+
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        lastPosition = transform.position;
+        currentAnim = StandAnim;
 
         Rigidbody2D body = GetComponent<Rigidbody2D>();
         if (!body)
@@ -158,11 +186,59 @@ public class CustomerBehavior : MonoBehaviour
             case CustomerState.MWAH:
                 // intermediate state between served and matched
                 // this is when the cutscene happens
+                if (!mwahArrived)
+                {
+                    transform.position = Vector3.MoveTowards(transform.position, mwahSpot, mwahApproachSpeed * Time.deltaTime);
+                    if (transform.position == mwahSpot)
+                    {
+                        mwahArrived = true;
+                        mwahTimer = 0f;
+                        Face(mwahFacing);
+                    }
+                }
+                else
+                {
+                    mwahTimer += Time.deltaTime;
+                    float wiggle = Mathf.Sin(mwahTimer * mwahWiggleFrequency * 2f * Mathf.PI) * mwahWiggleDistance;
+                    transform.position = mwahSpot + Vector3.right * wiggle;
+                }
                 break;
             case CustomerState.MATCHED:
-                // TODO: idk maybe stand off to the side or something? or walk
-                // off screen
+                transform.position += matchedDirection * speed * Time.deltaTime;
                 break;
+        }
+    }
+
+    void LateUpdate()
+    {
+        Vector3 delta = transform.position - lastPosition;
+        lastPosition = transform.position;
+
+        bool moving = delta.sqrMagnitude > MoveEpsilon * MoveEpsilon;
+        PlayAnim(moving ? WalkAnim : StandAnim);
+
+        bool wiggling = state == CustomerState.MWAH && mwahArrived;
+        if (moving && !wiggling && Mathf.Abs(delta.x) > MoveEpsilon)
+        {
+            Face(delta.x);
+        }
+    }
+
+    void PlayAnim(int anim)
+    {
+        if (!animator || anim == currentAnim)
+        {
+            return;
+        }
+        currentAnim = anim;
+        animator.Play(anim);
+    }
+
+    public void Face(float xDirection)
+    {
+        if (spriteRenderer)
+        {
+            spriteRenderer.flipX = xDirection > 0f;
         }
     }
 
@@ -198,15 +274,25 @@ public class CustomerBehavior : MonoBehaviour
         return state == CustomerState.BAITED;
     }
 
-    public void StartMwah()
+    public void StartMwah(Vector3 spot, float approachSpeed, float facing)
     {
         state = CustomerState.MWAH;
+        mwahSpot = spot;
+        mwahApproachSpeed = approachSpeed;
+        mwahFacing = facing;
+        mwahArrived = false;
     }
 
-    public void Match()
+    public bool HasReachedMwahSpot()
+    {
+        return state == CustomerState.MWAH && mwahArrived;
+    }
+
+    public void Match(Vector3 exitDirection)
     {
         state = CustomerState.MATCHED;
-        Destroy(gameObject);
+        matchedDirection = exitDirection.normalized;
+        Destroy(gameObject, matchedWalkTime);
     }
 
     public void OnSmellFood(ScriptableFood leftFood, ScriptableFood.FoodLevel leftLevel, ScriptableFood rightFood, ScriptableFood.FoodLevel rightLevel)

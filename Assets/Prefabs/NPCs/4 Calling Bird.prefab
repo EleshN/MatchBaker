@@ -462,3 +462,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1804218365797130337, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
   m_PrefabInstance: {fileID: 6619279222084863276}
   m_PrefabAsset: {fileID: 0}
+  kissingSprite: {fileID: -4422829228332081525, guid: d74f534a52d98499caad2705cc2a528b, type: 3}
+  spotlightTopSprite: {fileID: -4062703593085191257, guid: d4533eb828cd64da0b1519df22117d5f, type: 3}
+  spotlightBottomSprite: {fileID: -6345338916895031097, guid: bfb3e4fc460554996895839f37a62f21, type: 3}
