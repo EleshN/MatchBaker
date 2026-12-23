@@ -36,6 +36,10 @@ public class Oven : Clickable
     [SerializeField] Sprite CookingSprite;
     [SerializeField] Sprite BurningSprite;
     [SerializeField] Image myImg;
+    [SerializeField] Sound fireSound;
+    [SerializeField] Sound dingSound;
+    [SerializeField] Sound tickSound;
+    private AudioSource ovenSound;
 
     float _ovenCurrCooldown = 0;
     float MaxCooldown = .25f;
@@ -57,6 +61,7 @@ public class Oven : Clickable
 
         if (_currentState == OvenState.COOKING)
         {
+
             _currCookTime += Time.deltaTime;
             timeTracker.value = Math.Min(_currCookTime, MinCookTime);
 
@@ -66,6 +71,9 @@ public class Oven : Clickable
                 {
                     timeTracker.fillRect.GetComponent<Image>().color = Color.green;
                     Giver.GiveLevel = ScriptableFood.FoodLevel.COOKED;
+
+                    if (ovenSound != null) Destroy(ovenSound.gameObject);
+                    AudioManager.instance.PlaySound(dingSound, this.transform);
                 }
             }
             else if (timeTracker.fillRect.GetComponent<Image>().color == Color.green)
@@ -82,8 +90,14 @@ public class Oven : Clickable
                     myImg.sprite = BurningSprite;
                     timeTracker.fillRect.GetComponent<Image>().color = Color.red;
                     Giver.GiveLevel = ScriptableFood.FoodLevel.OVERCOOKED;
+                    if (ovenSound != null) Destroy(ovenSound.gameObject);
+                    ovenSound = AudioManager.instance.PlaySound(fireSound, this.transform);
                 }
             }
+        }
+        else
+        {
+            if (ovenSound != null) Destroy(ovenSound.gameObject);
         }
     }
 
@@ -109,11 +123,12 @@ public class Oven : Clickable
             else if (_currentState == OvenState.EMPTY)
             {
                 //Deposit food in
+                OvenState _nextState = _currentState;
                 foreach (FoodStation fs in Takers)
                 {
                     if (fs.TakePlayerFood())
                     {
-                        _currentState = OvenState.COOKING;
+                        _nextState = OvenState.COOKING;
                         _currCookTime = 0;
                         myImg.sprite = CookingSprite;
                         Giver.GiveLevel = ScriptableFood.FoodLevel.RAW;
@@ -124,6 +139,12 @@ public class Oven : Clickable
                         break;
                     }
                 }
+                 _currentState = _nextState;
+                if (_nextState == OvenState.COOKING)
+                {
+                    ovenSound = AudioManager.instance.PlaySound(tickSound, this.transform);
+                }
+       
             }
         }
         else

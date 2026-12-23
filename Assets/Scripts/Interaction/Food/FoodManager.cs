@@ -20,6 +20,9 @@ public class FoodManager : MonoBehaviour
 
     public static FoodManager instance;
 
+    [SerializeField] Sound popSound;
+    [SerializeField] Sound trashSound;
+
 
 
     private void Awake()
@@ -39,6 +42,7 @@ public class FoodManager : MonoBehaviour
 
     public bool GivePlayerFood(FoodStation source)
     {
+        AudioManager.instance.PlaySound(popSound, this.transform);
         Debug.Log("Giving player food");
         if (leftFood.MyType == ScriptableFood.FoodType.NONE)
         {
@@ -68,10 +72,12 @@ public class FoodManager : MonoBehaviour
             //Null take food is a trash can, discard all food.
             Debug.Log("Trash can!");
             NullOut();
+            AudioManager.instance.PlaySound(trashSound, this.transform);
             return true;
         }
         else if (leftFood == source.TakeFood && leftLevel == source.TakeLevel)
         {
+            AudioManager.instance.PlaySound(popSound, this.transform);
             Debug.Log("Left hand giving food");
             //Give them the left food, right food becomes left food for visual purposes
             if (rightFood != NullFood)

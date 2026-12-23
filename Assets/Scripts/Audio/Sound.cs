@@ -36,7 +36,7 @@ public class Sound
             //Currently no support for in-between values. Maybe later.
         }
         a.Play();
-        UnityEngine.Object.Destroy(a.gameObject, clip.length + .1f); //Adding .1 helps sounds that loop not clip
+        if (!loop) UnityEngine.Object.Destroy(a.gameObject, clip.length + .1f); //Adding .1 helps sounds that loop not clip
     }
 }
 

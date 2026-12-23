@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class TopDownPlayerMovement : MonoBehaviour
@@ -11,6 +12,11 @@ public class TopDownPlayerMovement : MonoBehaviour
     [SerializeField] public float HorizSpeed;
     [SerializeField] public float VertSpeed;
     private static bool AcceptInputs = true;
+    [SerializeField]
+    private Sound snow;
+    private AudioSource snowSource;
+
+
     public static void DisableInputs()
     {
         AcceptInputs = false;
@@ -38,6 +44,14 @@ public class TopDownPlayerMovement : MonoBehaviour
         {
             Vector2 inputs = GetMovementInput();
             _rb.velocity = new Vector2(inputs.x * HorizSpeed, inputs.y * VertSpeed);
+            if (!Mathf.Approximately(0, _rb.velocity.magnitude) && snowSource == null)
+            {
+                snowSource = AudioManager.instance.PlaySound(snow, this.transform);
+            }
+            else if (Mathf.Approximately(0, _rb.velocity.magnitude) && snowSource != null)
+            {
+                Destroy(snowSource.gameObject);
+            }
         }
     }
 }
