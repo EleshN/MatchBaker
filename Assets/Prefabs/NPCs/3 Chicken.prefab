@@ -172,21 +172,21 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 2.68}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0}
     oldSize: {x: 4.11, y: 5.36}
     newSize: {x: 6, y: 6}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4.5, y: 5}
+  m_Size: {x: 4.11, y: 5.36}
   m_EdgeRadius: 0
 --- !u!114 &3920967556542112929
 MonoBehaviour:
@@ -251,7 +251,7 @@ Transform:
   m_GameObject: {fileID: 4135856214879594647}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.73, y: 4.28, z: 0}
+  m_LocalPosition: {x: 1.73, y: 7.09, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -436,7 +436,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.34
+      value: 2.4
       objectReference: {fileID: 0}
     - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
       propertyPath: m_LocalPosition.z
