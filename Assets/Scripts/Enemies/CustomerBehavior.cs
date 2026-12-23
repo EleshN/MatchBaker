@@ -133,6 +133,32 @@ public class CustomerBehavior : MonoBehaviour
         }
     }
 
+    void OnEnable()
+    {
+        FoodManager.FoodTrashed += OnFoodTrashed;
+    }
+
+    void OnDisable()
+    {
+        FoodManager.FoodTrashed -= OnFoodTrashed;
+    }
+
+    void OnFoodTrashed(ScriptableFood left, ScriptableFood right)
+    {
+        if (state == CustomerState.BAITED && (WantsFood(left) || WantsFood(right)))
+        {
+            state = CustomerState.WANDERING;
+            isWalking = false;
+            wanderStateTimer = 0f;
+            wanderOrigin = transform.position;
+        }
+    }
+
+    bool WantsFood(ScriptableFood food)
+    {
+        return food && favoriteFood && food.MyType != ScriptableFood.FoodType.NONE && food.MyType == favoriteFood.MyType;
+    }
+
     void Start()
     {
         if (favoriteFood == null)

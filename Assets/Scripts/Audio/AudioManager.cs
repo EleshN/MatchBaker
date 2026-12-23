@@ -93,6 +93,10 @@ public class AudioManager : MonoBehaviour
     public AudioSource PlaySound(Sound s, Transform t)
     {
         //print("Playing sound " + s.clip.name);
+        if (s == null || !s.clip || !sfxGameObject)
+        {
+            return null;
+        }
         AudioSource audioSource = Instantiate(sfxGameObject, t.position, Quaternion.identity);
         RouteSFX(audioSource);
         if (_MuteSFX)
@@ -109,6 +113,10 @@ public class AudioManager : MonoBehaviour
     //  This is useful for playing sounds on pause menus and other places where time slows / stops
     public AudioSource PlaySoundUnscaledTime(Sound s, Transform t)
     {
+        if (s == null || !s.clip || !sfxGameObject)
+        {
+            return null;
+        }
         if (!_MuteSFX)
         {
             AudioSource audioSource = Instantiate(sfxGameObject, t.position, Quaternion.identity);
@@ -134,7 +142,12 @@ public class AudioManager : MonoBehaviour
 
     public void PlayMusic(AudioClip musicToPlay)
     {
+        if (music.clip == musicToPlay && music.isPlaying)
+        {
+            return;
+        }
         music.clip = musicToPlay;
+        music.loop = true;
         music.Play();
     }
 
