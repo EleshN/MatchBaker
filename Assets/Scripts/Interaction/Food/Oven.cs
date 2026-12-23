@@ -43,6 +43,9 @@ public class Oven : Clickable
 
     [SerializeField] bool SeparateTakeGive = true;
 
+    [SerializeField]
+    public GameObject BurnObject;
+
     float _ovenCurrCooldown = 0;
     float MaxCooldown = .25f;
 
@@ -51,6 +54,10 @@ public class Oven : Clickable
         timeTracker.minValue = 0;
         timeTracker.maxValue = MinCookTime;
         timeTracker.gameObject.SetActive(false);
+        if (BurnObject)
+        {
+            BurnObject.SetActive(false);
+        }
     }
 
     // Update is called once per frame
@@ -89,6 +96,10 @@ public class Oven : Clickable
             {
                 if (_currCookTime > MaxCookTime)
                 {
+                    if (BurnObject)
+                    {
+                        BurnObject.SetActive(true);
+                    }
                     myImg.sprite = BurningSprite;
                     timeTracker.fillRect.GetComponent<Image>().color = Color.red;
                     Giver.GiveLevel = ScriptableFood.FoodLevel.OVERCOOKED;
@@ -113,6 +124,10 @@ public class Oven : Clickable
             {
                 if (Giver.GivePlayerFood())
                 {
+                    if (BurnObject)
+                    {
+                        BurnObject.SetActive(false);
+                    }
                     _currentState = OvenState.EMPTY;
                     myImg.sprite = EmptySprite;
                     timeTracker.gameObject.SetActive(false);
@@ -144,12 +159,12 @@ public class Oven : Clickable
                         break;
                     }
                 }
-                 _currentState = _nextState;
+                _currentState = _nextState;
                 if (_nextState == OvenState.COOKING)
                 {
                     ovenSound = AudioManager.instance?.PlaySound(tickSound, this.transform);
                 }
-       
+
             }
         }
         else

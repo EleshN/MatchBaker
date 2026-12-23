@@ -392,8 +392,9 @@ GameObject:
   m_Component:
   - component: {fileID: 5015456943023483072}
   - component: {fileID: 8731415883047394198}
-  - component: {fileID: 1868509710902514747}
   - component: {fileID: 3549248450847468028}
+  - component: {fileID: 3964676324723440213}
+  - component: {fileID: 662850046851798966}
   m_Layer: 0
   m_Name: FoodZone
   m_TagString: Untagged
@@ -410,8 +411,8 @@ Transform:
   m_GameObject: {fileID: 6304380567653855431}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.7, z: 0.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: -4.5, z: 0.5}
+  m_LocalScale: {x: 1, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2573586447161154454}
@@ -456,10 +457,10 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 457599033
+  m_SortingLayer: -1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 1555338075534072009, guid: 4d263eef123cb48eaa63cac76a5eca43, type: 3}
+  m_Sprite: {fileID: -6345338916895031097, guid: bfb3e4fc460554996895839f37a62f21, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -470,8 +471,22 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!58 &1868509710902514747
-CircleCollider2D:
+--- !u!114 &3549248450847468028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6304380567653855431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6747e5e049ec44da4b56ef9b3267428e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ExpandSpeed: 5
+  maxScale: {x: 4, y: 8}
+--- !u!70 &3964676324723440213
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -504,22 +519,21 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 4.685
---- !u!114 &3549248450847468028
-MonoBehaviour:
+  m_Offset: {x: 0, y: 0.00000023841858}
+  m_Size: {x: 10.505127, y: 1.78}
+  m_Direction: 1
+--- !u!210 &662850046851798966
+SortingGroup:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6304380567653855431}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6747e5e049ec44da4b56ef9b3267428e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ExpandSpeed: 5
-  maxScale: {x: 3, y: 3}
+  m_SortingLayerID: 457599033
+  m_SortingLayer: -1
+  m_SortingOrder: 0
+  m_SortAtRoot: 1
 --- !u!1 &7513632642021609642
 GameObject:
   m_ObjectHideFlags: 0

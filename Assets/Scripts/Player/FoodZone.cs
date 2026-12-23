@@ -45,7 +45,7 @@ public class FoodZone : MonoBehaviour
             {
                 transform.localScale = new Vector3(
                     transform.localScale.x + ExpandSpeed * Time.deltaTime,
-                    transform.localScale.y + ExpandSpeed * Time.deltaTime,
+                    transform.localScale.y + ExpandSpeed * 2 * Time.deltaTime,
                     transform.localScale.z
                 );
             }
