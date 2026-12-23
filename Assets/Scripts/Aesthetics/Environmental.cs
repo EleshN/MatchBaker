@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[ExecuteAlways]
 public abstract class Environmental : MonoBehaviour
 {
     [SerializeField]
@@ -46,9 +47,52 @@ public abstract class Environmental : MonoBehaviour
 
     public abstract string getSpriteName();
 
-    private void Awake()
+    private void OnEnable()
     {
+        RefreshSprite(true);
+    }
+
+    public void RefreshSprite(bool forceColliderReset)
+    {
+        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+        Sprite oldSprite = spriteRenderer.sprite;
+
+        string spriteName = getSpriteName();
+        if (lookups != null && spriteName != null &&
+            lookups.toDictionary().TryGetValue(spriteName, out Sprite newSprite))
+        {
+            spriteRenderer.sprite = newSprite;
+        }
+
         configureSprite();
+
+        if (forceColliderReset || spriteRenderer.sprite != oldSprite)
+        {
+            ResetCollider(spriteRenderer.sprite);
+        }
+    }
+
+    private void ResetCollider(Sprite sprite)
+    {
+        PolygonCollider2D polygon = GetComponent<PolygonCollider2D>();
+        //No collider, or deliberately empty: leave it alone
+        if (polygon == null || polygon.pathCount == 0 || sprite == null) return;
+
+        List<Vector2> points = new List<Vector2>();
+        polygon.pathCount = sprite.GetPhysicsShapeCount();
+        for (int i = 0; i < polygon.pathCount; i++)
+        {
+            sprite.GetPhysicsShape(i, points);
+            polygon.SetPath(i, points.ToArray());
+        }
+
+#if UNITY_EDITOR
+        if (!Application.isPlaying)
+        {
+            UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(polygon);
+            UnityEditor.EditorUtility.SetDirty(polygon);
+        }
+#endif
     }
 
     public void configureSprite()
@@ -135,6 +179,4 @@ public abstract class Environmental : MonoBehaviour
             GetComponent<SpriteRenderer>().material = noBlur;
         }
     }
-
-
 }
