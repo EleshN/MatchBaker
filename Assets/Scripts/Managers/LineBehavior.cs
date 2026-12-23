@@ -5,7 +5,7 @@ using UnityEngine;
 public class LineBehavior : MonoBehaviour
 {
     [SerializeField]
-    CustomerBehavior customerPrefab;
+    List<CustomerBehavior> customerPrefabs = new List<CustomerBehavior>();
 
     [SerializeField]
     int startingCustomerCount = 3;
@@ -26,9 +26,10 @@ public class LineBehavior : MonoBehaviour
         line.Clear();
 
         Vector3 position = transform.position;
-        for (int i = 0; i < startingCustomerCount; i++)
+        for (int i = 0; i < startingCustomerCount && customerPrefabs.Count > 0; i++)
         {
-            CustomerBehavior customer = Instantiate(customerPrefab, position, Quaternion.identity);
+            CustomerBehavior prefab = customerPrefabs[Random.Range(0, customerPrefabs.Count)];
+            CustomerBehavior customer = Instantiate(prefab, position, Quaternion.identity);
             line.Enqueue(customer);
             customer.EnterLine(position);
             position -= offset;

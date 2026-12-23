@@ -7,6 +7,10 @@ public class CustomerBehavior : MonoBehaviour
 {
     ScriptableFood.FoodType favoriteFood;
 
+    // for testing
+    [SerializeField]
+    bool alwaysBaited = false;
+
     [SerializeField]
     float speed = 2f;
 
@@ -30,6 +34,7 @@ public class CustomerBehavior : MonoBehaviour
         BAITED,
         IN_LINE,
         SERVED,
+        MWAH,
         MATCHED
     }
 
@@ -47,6 +52,23 @@ public class CustomerBehavior : MonoBehaviour
         state = CustomerState.WANDERING;
         wanderOrigin = transform.position;
         player = FindFirstObjectByType<TopDownPlayerMovement>();
+
+        // trigger callbacks (MatchBehavior) need a Rigidbody2D on at least one
+        // side; kinematic so physics doesn't fight our transform movement
+        Rigidbody2D body = GetComponent<Rigidbody2D>();
+        if (!body)
+        {
+            body = gameObject.AddComponent<Rigidbody2D>();
+        }
+        body.bodyType = RigidbodyType2D.Kinematic;
+        body.gravityScale = 0f;
+
+        // two non-trigger kinematic colliders never report contacts, so make
+        // sure every customer's collider is a trigger
+        foreach (Collider2D col in GetComponents<Collider2D>())
+        {
+            col.isTrigger = true;
+        }
 
         favoriteFood = ScriptableFood.RandomFoodType();
     }
@@ -91,6 +113,10 @@ public class CustomerBehavior : MonoBehaviour
                 // TODO: currently being served. have some sort of timer that
                 // determines whether 
                 break;
+            case CustomerState.MWAH:
+                // intermediate state between served and matched
+                // this is when the cutscene happens
+                break;
             case CustomerState.MATCHED:
                 // TODO: idk maybe stand off to the side or something? or walk
                 // off screen
@@ -124,6 +150,16 @@ public class CustomerBehavior : MonoBehaviour
         return state == CustomerState.SERVED;
     }
 
+    public bool IsBaited()
+    {
+        return state == CustomerState.BAITED;
+    }
+
+    public void StartMwah()
+    {
+        state = CustomerState.MWAH;
+    }
+
     public void Match()
     {
         state = CustomerState.MATCHED;
@@ -132,7 +168,7 @@ public class CustomerBehavior : MonoBehaviour
 
     public void OnSmellFood(ScriptableFood leftFood, ScriptableFood.FoodLevel leftLevel, ScriptableFood rightFood, ScriptableFood.FoodLevel rightLevel)
     {
-        if (state == CustomerState.WANDERING && (CanBaitCustomer(leftFood, leftLevel) || CanBaitCustomer(rightFood, rightLevel)))
+        if (state == CustomerState.WANDERING && (alwaysBaited || CanBaitCustomer(leftFood, leftLevel) || CanBaitCustomer(rightFood, rightLevel)))
         {
             state = CustomerState.BAITED;
         }
@@ -141,7 +177,7 @@ public class CustomerBehavior : MonoBehaviour
     bool CanBaitCustomer(ScriptableFood food, ScriptableFood.FoodLevel level)
     {
         bool undercookedOrOvercooked = level == ScriptableFood.FoodLevel.RAW || level == ScriptableFood.FoodLevel.OVERCOOKED;
-        return food.MyType == favoriteFood && !undercookedOrOvercooked;
+        return food.MyType != ScriptableFood.FoodType.NONE && food.MyType == favoriteFood && !undercookedOrOvercooked;
     }
 
     // TODO: maybe remove baited state when really far away from player

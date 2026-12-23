@@ -11,9 +11,14 @@ public class TopDownPlayerMovement : MonoBehaviour
     [SerializeField] public float HorizSpeed;
     [SerializeField] public float VertSpeed;
     private static bool AcceptInputs = true;
+    private static Rigidbody2D activeRb;
     public static void DisableInputs()
     {
         AcceptInputs = false;
+        if (activeRb)
+        {
+            activeRb.velocity = Vector2.zero;
+        }
     }
     public static void EnableInputs()
     {
@@ -29,6 +34,7 @@ public class TopDownPlayerMovement : MonoBehaviour
     void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
+        activeRb = _rb;
     }
 
     // Update is called once per frame
