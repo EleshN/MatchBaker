@@ -62,10 +62,7 @@ public class Clickable : MonoBehaviour
         {
             clickableNow = true;
             myButton.enabled = true;
-            foreach (GameObject g in EnableIfClickable)
-            {
-                g.SetActive(true);
-            }
+
         }
     }
 
