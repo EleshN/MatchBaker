@@ -167,7 +167,9 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      4_walk_0: -1895129594645211536
+      4_walk_1: 6810842702585684286
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
