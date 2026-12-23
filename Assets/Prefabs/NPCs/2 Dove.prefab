@@ -193,3 +193,6 @@ MonoBehaviour:
   sideOffset: 1
   zoomedSize: 2.5
   zoomDuration: 0.5
+  kissingSprite: {fileID: -4422829228332081525, guid: d74f534a52d98499caad2705cc2a528b, type: 3}
+  spotlightTopSprite: {fileID: -4062703593085191257, guid: d4533eb828cd64da0b1519df22117d5f, type: 3}
+  spotlightBottomSprite: {fileID: -6345338916895031097, guid: bfb3e4fc460554996895839f37a62f21, type: 3}

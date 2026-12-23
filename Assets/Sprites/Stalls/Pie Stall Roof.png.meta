@@ -239,7 +239,12 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Pie Stall Roof_0: 9055831299781943921
+      Pie Stall Roof_1: -5212114849872656289
+      Pie Stall Roof_2: 6569200112878104810
+      Pie Stall Roof_3: -4597628998202586139
+      Pie Stall Roof_4: 891743879288099440
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
