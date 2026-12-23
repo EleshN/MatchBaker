@@ -143,7 +143,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      tuto_doodles_0: -5256924572853403629
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
