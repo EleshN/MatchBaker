@@ -143,7 +143,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      green_door_open_0: 6166590533170625330
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

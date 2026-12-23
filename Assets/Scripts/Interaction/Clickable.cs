@@ -31,7 +31,10 @@ public class Clickable : MonoBehaviour
         {
             MakeNotClickable();
         }
-        myButton.onClick.AddListener(clickEvent.Invoke);
+        if (myButton)
+        {
+            myButton.onClick.AddListener(clickEvent.Invoke);
+        }
     }
 
     // Update is called once per frame
@@ -72,7 +75,10 @@ public class Clickable : MonoBehaviour
     {
         Debug.Log("Making not clickable");
         clickableNow = false;
-        myButton.enabled = false;
+        if (myButton)
+        {
+            myButton.enabled = false;
+        }
         foreach (GameObject g in EnableIfClickable)
         {
             g.SetActive(false);
