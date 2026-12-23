@@ -135,10 +135,10 @@ TextureImporter:
       weights: []
     outline: []
     physicsShape:
-    - - {x: 800, y: -800}
-      - {x: 800, y: -49}
-      - {x: -800, y: -62}
-      - {x: -800, y: -800}
+    - - {x: 327, y: -668}
+      - {x: 271, y: -125}
+      - {x: -195, y: -124}
+      - {x: -212, y: -676}
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
     internalID: 1537655665
