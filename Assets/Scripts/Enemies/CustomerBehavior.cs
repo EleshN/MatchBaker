@@ -117,11 +117,20 @@ public class CustomerBehavior : MonoBehaviour
     {
         LoverType = betrothed;
         LoverFavoriteFood = FoodManager.instance.NameToFood(betrothedFood);
-        DialogueClickSystem.GetComponent<DialogueTrigger>().dialogue.sentences[0] =
-            DialogueFragments.lookups[(int)betrothed + 1] + betrothedFood;
+        DialogueTrigger trigger = DialogueClickSystem.GetComponent<DialogueTrigger>();
+        trigger.dialogue.sentences[0] = DialogueFragments.lookups[(int)betrothed + 1] + betrothedFood;
+        trigger.Finished += OnOrderHeard;
         DialogueClickSystem.SetActive(true);
         ThoughtBubble.SetActive(false);
         ThoughtBubble.SetActive(false);
+    }
+
+    void OnOrderHeard()
+    {
+        if (OrderManager.instance)
+        {
+            OrderManager.instance.AddOrder(this);
+        }
     }
 
     void Start()

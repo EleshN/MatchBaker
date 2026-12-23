@@ -71,10 +71,13 @@ public class DialogueTrigger : MonoBehaviour
         triggerDialogue(currentSentence + 1);
     }
 
+    public event System.Action Finished;
+
     public void endDialogue()
     {
         _currCooldown = Cooldown;
         invokeOnEnd?.Invoke();
+        Finished?.Invoke();
         if (currentSentence == dialogue.sentences.Length - 1)
         {
             invokeOnFinishAllDialogue?.Invoke();

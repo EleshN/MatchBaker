@@ -46,7 +46,7 @@ public class LineBehavior : MonoBehaviour
         )]
     List<string> BetrothedFoods;
 
-    private CustomerBehavior CustomerTypeToPrefab(LineBehavior.NPCType type)
+    public CustomerBehavior CustomerTypeToPrefab(LineBehavior.NPCType type)
     {
         foreach (CustomerBehavior cb in customerPrefabs)
         {

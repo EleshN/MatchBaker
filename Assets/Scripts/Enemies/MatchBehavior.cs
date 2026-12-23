@@ -172,6 +172,10 @@ public class MatchBehavior : MonoBehaviour
         {
             DialogueManager.instance.SetDialogueEnabled(true);
         }
+        if (OrderManager.instance)
+        {
+            OrderManager.instance.RemoveOrder(otherCustomer);
+        }
         customer.Match(Vector3.right);
         otherCustomer.Match(Vector3.right);
 
