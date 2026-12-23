@@ -36,6 +36,13 @@ public class ScriptableFood : ScriptableObject
     [SerializeField]
     public string FoodName;
 
+    public static FoodType RandomFoodType()
+    {
+        List<FoodType> types = new List<FoodType>((FoodType[])System.Enum.GetValues(typeof(FoodType)));
+        types.Remove(FoodType.NONE);
+        return types[Random.Range(0, types.Count)];
+    }
+
     public Sprite LevelToSprite(ScriptableFood.FoodLevel level)
     {
         switch (level)

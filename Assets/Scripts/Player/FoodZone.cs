@@ -14,8 +14,6 @@ public class FoodZone : MonoBehaviour
     [SerializeField]
     public Vector2 maxScale;
 
-    UnityEvent<Food> bait;
-
     private bool GetRightClickHeld()
     {
         return InputManager.instance.RightClickHeld && TopDownPlayerMovement.InputsOn();
@@ -28,8 +26,6 @@ public class FoodZone : MonoBehaviour
         mySprite = GetComponent<SpriteRenderer>();
         myCollider.enabled = false;
         mySprite.enabled = false;
-
-        bait = new UnityEvent<Food>();
     }
 
     // Update is called once per frame
@@ -64,10 +60,13 @@ public class FoodZone : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        Food placeholderFood = new Food();
-        if (collision.GetComponent<FoodSmeller>())
+        FoodSmeller smeller = collision.GetComponent<FoodSmeller>();
+        if (smeller)
         {
-            collision.GetComponent<FoodSmeller>().InvokeMe(placeholderFood);
+            FoodManager foodManager = FoodManager.instance;
+            smeller.InvokeMe(
+                foodManager.GetLeftFood(), foodManager.GetLeftLevel(),
+                foodManager.GetRightFood(), foodManager.GetRightLevel());
         }
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class CustomerBehavior : MonoBehaviour
 {
-    Food favoriteFood;
+    ScriptableFood.FoodType favoriteFood;
 
     [SerializeField]
     float speed = 2f;
@@ -48,7 +48,7 @@ public class CustomerBehavior : MonoBehaviour
         wanderOrigin = transform.position;
         player = FindFirstObjectByType<TopDownPlayerMovement>();
 
-        favoriteFood = new Food();
+        favoriteFood = ScriptableFood.RandomFoodType();
     }
 
     // Update is called once per frame
@@ -130,12 +130,18 @@ public class CustomerBehavior : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void OnSmellFood(Food food)
+    public void OnSmellFood(ScriptableFood leftFood, ScriptableFood.FoodLevel leftLevel, ScriptableFood rightFood, ScriptableFood.FoodLevel rightLevel)
     {
-        if (state == CustomerState.WANDERING && food == favoriteFood)
+        if (state == CustomerState.WANDERING && (CanBaitCustomer(leftFood, leftLevel) || CanBaitCustomer(rightFood, rightLevel)))
         {
             state = CustomerState.BAITED;
         }
+    }
+
+    bool CanBaitCustomer(ScriptableFood food, ScriptableFood.FoodLevel level)
+    {
+        bool undercookedOrOvercooked = level == ScriptableFood.FoodLevel.RAW || level == ScriptableFood.FoodLevel.OVERCOOKED;
+        return food.MyType == favoriteFood && !undercookedOrOvercooked;
     }
 
     // TODO: maybe remove baited state when really far away from player
