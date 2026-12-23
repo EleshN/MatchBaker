@@ -53,8 +53,6 @@ public class CustomerBehavior : MonoBehaviour
         wanderOrigin = transform.position;
         player = FindFirstObjectByType<TopDownPlayerMovement>();
 
-        // trigger callbacks (MatchBehavior) need a Rigidbody2D on at least one
-        // side; kinematic so physics doesn't fight our transform movement
         Rigidbody2D body = GetComponent<Rigidbody2D>();
         if (!body)
         {
@@ -63,8 +61,6 @@ public class CustomerBehavior : MonoBehaviour
         body.bodyType = RigidbodyType2D.Kinematic;
         body.gravityScale = 0f;
 
-        // two non-trigger kinematic colliders never report contacts, so make
-        // sure every customer's collider is a trigger
         foreach (Collider2D col in GetComponents<Collider2D>())
         {
             col.isTrigger = true;

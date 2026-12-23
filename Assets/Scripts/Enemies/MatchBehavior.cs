@@ -11,8 +11,6 @@ public class MatchBehavior : MonoBehaviour
     [SerializeField]
     float approachSpeed = 8f;
 
-    // how far to the right of the served customer the baited one stands
-    // (the line always extends to the left)
     [SerializeField]
     float sideOffset = 1f;
 
@@ -33,8 +31,6 @@ public class MatchBehavior : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other) {
         CustomerBehavior customer = GetComponent<CustomerBehavior>();
         CustomerBehavior otherCustomer = other.gameObject.GetComponent<CustomerBehavior>();
-        // only the baited customer starts the mwah, and only with the customer
-        // currently being served
         if (customer && customer.IsBaited() && otherCustomer && otherCustomer.IsServed())
         {
             StartCoroutine(MwahCutscene(customer, otherCustomer));
@@ -43,8 +39,6 @@ public class MatchBehavior : MonoBehaviour
 
     IEnumerator MwahCutscene(CustomerBehavior customer, CustomerBehavior otherCustomer)
     {
-        // MWAH state stops CustomerBehavior from moving either of them, which
-        // also keeps this from triggering a second time
         customer.StartMwah();
         otherCustomer.StartMwah();
         if (DialogueManager.instance)
@@ -53,7 +47,6 @@ public class MatchBehavior : MonoBehaviour
         }
         TopDownPlayerMovement.DisableInputs();
 
-        // 1. quickly move next to the served customer, on its right
         Vector3 spot = otherCustomer.transform.position + Vector3.right * sideOffset;
         while (customer.transform.position != spot)
         {
@@ -61,7 +54,6 @@ public class MatchBehavior : MonoBehaviour
             yield return null;
         }
 
-        // 2. zoom in on the pair
         Camera cam = Camera.main;
         CameraFollow follow = cam ? cam.GetComponent<CameraFollow>() : null;
         Vector3 camStartPos = Vector3.zero;
@@ -82,7 +74,6 @@ public class MatchBehavior : MonoBehaviour
 
         yield return new WaitForSeconds(mwahDuration);
 
-        // 3. zoom back out to wherever the camera would normally be
         if (cam)
         {
             Vector3 outPos = follow ? follow.getPos() : camStartPos;
