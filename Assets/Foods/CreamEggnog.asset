@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 378a1b8302b01467fa5cfb6f6d1c19ba, type: 3}
   m_Name: CreamEggnog
   m_EditorClassIdentifier: 
-  MyType: 12
+  MyType: 14
   RawImage: {fileID: 21300000, guid: e42d063371f98416789dc4b3c36de985, type: 3}
   CookedImage: {fileID: 21300000, guid: e42d063371f98416789dc4b3c36de985, type: 3}
   OvercookedImage: {fileID: 21300000, guid: e42d063371f98416789dc4b3c36de985, type: 3}
