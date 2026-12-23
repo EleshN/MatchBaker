@@ -46,12 +46,26 @@ public class CustomerBehavior : MonoBehaviour
     Vector3 wanderOrigin;
     Vector3 lineTarget;
 
+    static readonly int StandAnim = Animator.StringToHash("Stand");
+    static readonly int WalkAnim = Animator.StringToHash("Walk");
+    const float MoveEpsilon = 0.0001f;
+
+    Animator animator;
+    SpriteRenderer spriteRenderer;
+    Vector3 lastPosition;
+    int currentAnim;
+
 
     void Awake()
     {
         state = CustomerState.WANDERING;
         wanderOrigin = transform.position;
         player = FindFirstObjectByType<TopDownPlayerMovement>();
+
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        lastPosition = transform.position;
+        currentAnim = StandAnim;
 
         Rigidbody2D body = GetComponent<Rigidbody2D>();
         if (!body)
@@ -117,6 +131,38 @@ public class CustomerBehavior : MonoBehaviour
                 // TODO: idk maybe stand off to the side or something? or walk
                 // off screen
                 break;
+        }
+    }
+
+    void LateUpdate()
+    {
+        Vector3 delta = transform.position - lastPosition;
+        lastPosition = transform.position;
+
+        bool moving = delta.sqrMagnitude > MoveEpsilon * MoveEpsilon;
+        PlayAnim(moving ? WalkAnim : StandAnim);
+
+        if (moving && Mathf.Abs(delta.x) > MoveEpsilon)
+        {
+            Face(delta.x);
+        }
+    }
+
+    void PlayAnim(int anim)
+    {
+        if (!animator || anim == currentAnim)
+        {
+            return;
+        }
+        currentAnim = anim;
+        animator.Play(anim);
+    }
+
+    public void Face(float xDirection)
+    {
+        if (spriteRenderer)
+        {
+            spriteRenderer.flipX = xDirection > 0f;
         }
     }
 

@@ -53,6 +53,8 @@ public class MatchBehavior : MonoBehaviour
             customer.transform.position = Vector3.MoveTowards(customer.transform.position, spot, approachSpeed * Time.deltaTime);
             yield return null;
         }
+        customer.Face(-1f);
+        otherCustomer.Face(1f);
 
         Camera cam = Camera.main;
         CameraFollow follow = cam ? cam.GetComponent<CameraFollow>() : null;
