@@ -511,7 +511,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4293982975
+    rgba: 4281479730
   m_fontColor: {r: 1, g: 0.98, b: 0.94, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -529,7 +529,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80.45
+  m_fontSize: 24
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -613,6 +613,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 962966801}
+  - {fileID: 365637078}
   m_Father: {fileID: 1314520599}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -895,7 +896,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1314171890}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 962966802}
+        m_TargetAssemblyTypeName: MenuScreen, Assembly-CSharp
+        m_MethodName: OpenOtherScreen
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1314171890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1030,7 +1043,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 698257181}
-  - {fileID: 365637078}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1249,7 +1261,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4293982975
+    rgba: 4281479730
   m_fontColor: {r: 1, g: 0.98, b: 0.94, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1267,7 +1279,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 46.6
+  m_fontSize: 24
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1351,9 +1363,9 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.3
+  m_Volume: 0.25
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -1447,7 +1459,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73c8805c8e8ee484f955af00f163dd1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  a: {fileID: 8300000, guid: b7d29ebbc2f334cc48a4919c96b0a282, type: 3}
+  a: {fileID: 8300000, guid: d66db2cfade714723865c8e5be72e5b9, type: 3}
   s:
     clip: {fileID: 0}
     volume: 0.5
@@ -1491,7 +1503,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1314520599}
+    m_TransformParent: {fileID: 698257181}
     m_Modifications:
     - target: {fileID: 1096811406629125865, guid: 06ee0bae86f4648c79717cd44e79fa6f, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -1523,27 +1535,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3146024070529678955, guid: 06ee0bae86f4648c79717cd44e79fa6f, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3146024070529678955, guid: 06ee0bae86f4648c79717cd44e79fa6f, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3146024070529678955, guid: 06ee0bae86f4648c79717cd44e79fa6f, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3146024070529678955, guid: 06ee0bae86f4648c79717cd44e79fa6f, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3146024070529678955, guid: 06ee0bae86f4648c79717cd44e79fa6f, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3146024070529678955, guid: 06ee0bae86f4648c79717cd44e79fa6f, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3146024070529678955, guid: 06ee0bae86f4648c79717cd44e79fa6f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1579,7 +1591,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3146024070529678955, guid: 06ee0bae86f4648c79717cd44e79fa6f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 146
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3146024070529678955, guid: 06ee0bae86f4648c79717cd44e79fa6f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1671,7 +1683,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8753294764044830135, guid: 06ee0bae86f4648c79717cd44e79fa6f, type: 3}
       propertyPath: m_Name
-      value: OptionsMenu
+      value: SettingsMenu
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

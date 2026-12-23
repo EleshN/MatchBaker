@@ -20,6 +20,8 @@ public class FoodManager : MonoBehaviour
 
     public static FoodManager instance;
 
+    public static event System.Action<ScriptableFood, ScriptableFood> FoodTrashed;
+
     [SerializeField] Sound popSound;
     [SerializeField] Sound trashSound;
 
@@ -139,8 +141,11 @@ public class FoodManager : MonoBehaviour
         {
             //Null take food is a trash can, discard all food.
             Debug.Log("Trash can!");
+            ScriptableFood trashedLeft = leftFood;
+            ScriptableFood trashedRight = rightFood;
             NullOut();
             AudioManager.instance?.PlaySound(trashSound, this.transform);
+            FoodTrashed?.Invoke(trashedLeft, trashedRight);
             return true;
         }
         else if (leftFood == source.TakeFood && leftLevel == source.TakeLevel)

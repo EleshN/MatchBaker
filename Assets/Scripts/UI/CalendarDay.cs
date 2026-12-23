@@ -23,6 +23,9 @@ public class CalendarDay : MonoBehaviour
     [SerializeField]
     private Sprite closedDoor;
 
+    [SerializeField]
+    private Sprite[] npcSprites;
+
 
 
     [SerializeField]
@@ -47,6 +50,11 @@ public class CalendarDay : MonoBehaviour
         // DontDestroyOnLoad(gameObject);
         door = GetComponent<Image>();
         levelText.SetText(level.ToString());
+        if (npcSprites != null && level >= 0 && level < npcSprites.Length && npcSprites[level])
+        {
+            littleGuy.sprite = npcSprites[level];
+            littleGuy.preserveAspect = true;
+        }
         CheckOpen();
 
     }
