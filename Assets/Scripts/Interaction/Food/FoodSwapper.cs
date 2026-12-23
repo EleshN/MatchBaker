@@ -25,7 +25,7 @@ public class FoodSwapper : Clickable
             }
         }
 
-        if (!gaveFood && CanHoldFood)
+        if (!gaveFood && CanHoldFood && SoloGiver)
         {
             SoloGiver.GivePlayerFood();
         }

@@ -37,6 +37,8 @@ public class Oven : Clickable
     [SerializeField] Sprite BurningSprite;
     [SerializeField] Image myImg;
 
+    [SerializeField] bool SeparateTakeGive = true;
+
     float _ovenCurrCooldown = 0;
     float MaxCooldown = .25f;
 
@@ -116,8 +118,11 @@ public class Oven : Clickable
                         _currentState = OvenState.COOKING;
                         _currCookTime = 0;
                         myImg.sprite = CookingSprite;
-                        Giver.GiveLevel = ScriptableFood.FoodLevel.RAW;
-                        Giver.GiveFood = fs.TakeFood;
+                        if (SeparateTakeGive)
+                        {
+                            Giver.GiveLevel = ScriptableFood.FoodLevel.RAW;
+                            Giver.GiveFood = fs.TakeFood;
+                        }
                         timeTracker.gameObject.SetActive(true);
                         timeTracker.value = 0;
                         timeTracker.fillRect.GetComponent<Image>().color = Color.yellow;
