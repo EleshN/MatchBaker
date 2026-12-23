@@ -21,6 +21,12 @@ public class AudioManager : MonoBehaviour
     public AudioMixer music_mxr;
     public AudioMixer sfx_mxr;
 
+    public const string MusicVolumeKey = "MusicVolume";
+    public const string SFXVolumeKey = "SFXVolume";
+
+    AudioMixerGroup musicGroup;
+    AudioMixerGroup sfxGroup;
+
     private void Awake()
     {
         if (instance == null)
@@ -35,10 +41,60 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    private void Start()
+    {
+        musicGroup = MasterGroup(music_mxr);
+        sfxGroup = MasterGroup(sfx_mxr);
+        if (music && musicGroup)
+        {
+            music.outputAudioMixerGroup = musicGroup;
+        }
+        ApplyVolume(music_mxr, SavedVolume(MusicVolumeKey));
+        ApplyVolume(sfx_mxr, SavedVolume(SFXVolumeKey));
+    }
+
+    static AudioMixerGroup MasterGroup(AudioMixer mixer)
+    {
+        if (!mixer)
+        {
+            return null;
+        }
+        AudioMixerGroup[] groups = mixer.FindMatchingGroups("Master");
+        return groups.Length > 0 ? groups[0] : null;
+    }
+
+    public static float SavedVolume(string key)
+    {
+        return PlayerPrefs.GetFloat(key, 1f);
+    }
+
+    public static void SetVolume(AudioMixer mixer, string key, float linear)
+    {
+        PlayerPrefs.SetFloat(key, linear);
+        ApplyVolume(mixer, linear);
+    }
+
+    public static void ApplyVolume(AudioMixer mixer, float linear)
+    {
+        if (mixer)
+        {
+            mixer.SetFloat("Volume", linear > 0.0001f ? Mathf.Log10(linear) * 20f : -80f);
+        }
+    }
+
+    void RouteSFX(AudioSource source)
+    {
+        if (source && sfxGroup)
+        {
+            source.outputAudioMixerGroup = sfxGroup;
+        }
+    }
+
     public AudioSource PlaySound(Sound s, Transform t)
     {
         //print("Playing sound " + s.clip.name);
         AudioSource audioSource = Instantiate(sfxGameObject, t.position, Quaternion.identity);
+        RouteSFX(audioSource);
         if (_MuteSFX)
         {
             audioSource.volume = 0;
@@ -56,6 +112,7 @@ public class AudioManager : MonoBehaviour
         if (!_MuteSFX)
         {
             AudioSource audioSource = Instantiate(sfxGameObject, t.position, Quaternion.identity);
+            RouteSFX(audioSource);
             s.initializeSource(audioSource);
             StartCoroutine(DestroyAfterUnscaledDelay(audioSource.gameObject, s.clip.length));
             return (audioSource);
