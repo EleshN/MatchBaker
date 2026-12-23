@@ -191,7 +191,10 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Thought Bubble Main_0: 8791003028843553709
+      Thought Bubble Main_1: 8478215804018551509
+      Thought Bubble Main_2: 6182215792343160506
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

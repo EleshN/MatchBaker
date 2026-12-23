@@ -61,6 +61,8 @@ MonoBehaviour:
   minFollowDistance: 1
   ThoughtBubble: {fileID: 4135856214879594647}
   ThoughtbubbleFood: {fileID: 7253759677673523624}
+  mwahWiggleFrequency: 3
+  matchedWalkTime: 4
   LoverFavoriteFood: {fileID: 0}
   LoverType: 0
   DialogueClickSystem: {fileID: 4147423498912868960}
@@ -203,6 +205,14 @@ MonoBehaviour:
   sideOffset: 1
   zoomedSize: 2.5
   zoomDuration: 0.5
+  kissingSprite: {fileID: -4422829228332081525, guid: d74f534a52d98499caad2705cc2a528b, type: 3}
+  spotlightTopSprite: {fileID: -4062703593085191257, guid: d4533eb828cd64da0b1519df22117d5f, type: 3}
+  spotlightBottomSprite: {fileID: -6345338916895031097, guid: bfb3e4fc460554996895839f37a62f21, type: 3}
+  dimAlpha: 0.7
+  spotlightScale: 0.3
+  spotlightFloorOffset: -0.69
+  kissingScale: 0.3
+  kissingOffset: {x: 0, y: 1.25}
 --- !u!210 &7331495195340931816
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -475,6 +485,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
   m_PrefabInstance: {fileID: 2343917695237212673}
   m_PrefabAsset: {fileID: 0}
-  kissingSprite: {fileID: -4422829228332081525, guid: d74f534a52d98499caad2705cc2a528b, type: 3}
-  spotlightTopSprite: {fileID: -4062703593085191257, guid: d4533eb828cd64da0b1519df22117d5f, type: 3}
-  spotlightBottomSprite: {fileID: -6345338916895031097, guid: bfb3e4fc460554996895839f37a62f21, type: 3}

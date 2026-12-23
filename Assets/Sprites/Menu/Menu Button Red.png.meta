@@ -143,7 +143,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Menu Button Red_0: -8467544861096043323
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
