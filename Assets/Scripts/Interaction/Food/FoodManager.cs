@@ -1,0 +1,149 @@
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class FoodManager : MonoBehaviour
+{
+    [SerializeField]
+    ScriptableFood NullFood;
+    private ScriptableFood leftFood;
+    private ScriptableFood rightFood;
+
+    [SerializeField]
+    public SpriteRenderer leftSprite;
+    [SerializeField]
+    public SpriteRenderer rightSprite;
+
+    private ScriptableFood.FoodLevel leftLevel;
+    private ScriptableFood.FoodLevel rightLevel;
+
+    public static FoodManager instance;
+
+
+
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else if (instance != this)
+        {
+            Destroy(gameObject);
+        }
+
+        DontDestroyOnLoad(gameObject);
+        NullOut();
+    }
+
+    public bool GivePlayerFood(FoodStation source)
+    {
+        Debug.Log("Giving player food");
+        if (leftFood.MyType == ScriptableFood.FoodType.NONE)
+        {
+            Debug.Log("Left hand taking food");
+            //Give it to the left one
+            leftFood = source.GiveFood;
+            leftSprite.sprite = leftFood.LevelToSprite(source.GiveLevel);
+            leftLevel = source.GiveLevel;
+            return true;
+        }
+        else if (rightFood.MyType == ScriptableFood.FoodType.NONE)
+        {
+            Debug.Log("Right hand taking food");
+            rightFood = source.GiveFood;
+            rightSprite.sprite = rightFood.LevelToSprite(source.GiveLevel);
+            rightLevel = source.GiveLevel;
+            return true;
+        }
+        return false;
+    }
+
+    public bool TakePlayerFood(FoodStation source)
+    {
+        Debug.Log("Taking player food");
+        if (source.TakeFood == NullFood)
+        {
+            //Null take food is a trash can, discard all food.
+            Debug.Log("Trash can!");
+            NullOut();
+            return true;
+        }
+        else if (leftFood == source.TakeFood && leftLevel == source.TakeLevel)
+        {
+            Debug.Log("Left hand giving food");
+            //Give them the left food, right food becomes left food for visual purposes
+            if (rightFood != NullFood)
+            {
+                Debug.Log("Left hand giving food, right food going to left hand");
+                leftFood = rightFood;
+                leftSprite.sprite = rightSprite.sprite;
+                leftLevel = rightLevel;
+                rightFood = NullFood;
+                rightSprite.sprite = NullFood.CookedImage;
+                rightLevel = ScriptableFood.FoodLevel.NONE;
+            }
+            else
+            {
+                leftFood = NullFood;
+                leftSprite.sprite = NullFood.CookedImage;
+                leftLevel = ScriptableFood.FoodLevel.NONE;
+            }
+            return true;
+        }
+        else if (rightFood == source.TakeFood && rightLevel == source.TakeLevel)
+        {
+            Debug.Log("right hand givings food");
+            rightFood = NullFood;
+            rightSprite.sprite = NullFood.CookedImage;
+            rightLevel = ScriptableFood.FoodLevel.NONE;
+            return true;
+        }
+        return false;
+    }
+
+    public ScriptableFood GetLeftFood()
+    {
+        return leftFood;
+    }
+
+    public ScriptableFood GetRightFood()
+    {
+        return rightFood;
+    }
+
+    public ScriptableFood.FoodLevel GetLeftLevel()
+    {
+        return leftLevel;
+    }
+
+    public ScriptableFood.FoodLevel GetRightLevel()
+    {
+        return rightLevel;
+    }
+
+    private void NullOut()
+    {
+        leftFood = NullFood;
+        rightFood = NullFood;
+        leftSprite.sprite = NullFood.CookedImage;
+        rightSprite.sprite = NullFood.CookedImage;
+        leftLevel = ScriptableFood.FoodLevel.NONE;
+        rightLevel = ScriptableFood.FoodLevel.NONE;
+    }
+
+    public int HowManyFoods()
+    {
+        int toReturn = 0;
+        if (leftFood != NullFood)
+        {
+            toReturn++;
+        }
+        if (rightFood != NullFood)
+        {
+            toReturn++;
+        }
+        return toReturn;
+    }
+}

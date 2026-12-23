@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class FoodZone : MonoBehaviour
 {
@@ -59,9 +60,13 @@ public class FoodZone : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.GetComponent<FoodSmeller>())
+        FoodSmeller smeller = collision.GetComponent<FoodSmeller>();
+        if (smeller)
         {
-            collision.GetComponent<FoodSmeller>().InvokeMe();
+            FoodManager foodManager = FoodManager.instance;
+            smeller.InvokeMe(
+                foodManager.GetLeftFood(), foodManager.GetLeftLevel(),
+                foodManager.GetRightFood(), foodManager.GetRightLevel());
         }
     }
 }
