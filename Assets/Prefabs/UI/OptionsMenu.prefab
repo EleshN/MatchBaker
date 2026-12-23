@@ -867,6 +867,7 @@ GameObject:
   - component: {fileID: 2469188062708332618}
   - component: {fileID: 8452392778527082801}
   - component: {fileID: 783695570310367430}
+  - component: {fileID: 6109262999681216263}
   m_Layer: 5
   m_Name: MusicSlider
   m_TagString: Untagged
@@ -961,6 +962,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_AspectMode: 1
   m_AspectRatio: 2
+--- !u!114 &6109262999681216263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5420616030994044302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8d99cbd5ae9e423e886e28eb5da3644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  channel: 0
+  mixer: {fileID: 24100000, guid: 525c3e1dc2c0c40788ed42a50acbb0fd, type: 2}
 --- !u!1 &6107626871516177501
 GameObject:
   m_ObjectHideFlags: 0
@@ -1198,6 +1213,7 @@ GameObject:
   - component: {fileID: 6239478944402850045}
   - component: {fileID: 7681308147278903519}
   - component: {fileID: 7389847936728434959}
+  - component: {fileID: 6384065195588546975}
   m_Layer: 5
   m_Name: SFXSlider
   m_TagString: Untagged
@@ -1292,6 +1308,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_AspectMode: 1
   m_AspectRatio: 2
+--- !u!114 &6384065195588546975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7361003547099773984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8d99cbd5ae9e423e886e28eb5da3644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  channel: 1
+  mixer: {fileID: 24100000, guid: 03c5ace12ee7345c2be821c33ed578e2, type: 2}
 --- !u!1 &8182004243708586918
 GameObject:
   m_ObjectHideFlags: 0
@@ -1508,10 +1538,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73b06831a28c243e089e9a93076bc767, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  music_mxr: {fileID: 24100000, guid: 525c3e1dc2c0c40788ed42a50acbb0fd, type: 2}
-  sfx_mxr: {fileID: 24100000, guid: 03c5ace12ee7345c2be821c33ed578e2, type: 2}
-  SFXSlider: {fileID: 7361003547099773984}
-  MusicSlider: {fileID: 5420616030994044302}
   mainMenuButton: {fileID: 429837159311877533}
 --- !u!114 &859973734563913724
 MonoBehaviour:
