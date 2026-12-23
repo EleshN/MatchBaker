@@ -63,4 +63,27 @@ public class PauseMenu : MonoBehaviour
             UnPause();
         }
     }
+
+    public void GoToLevelSelect()
+    {
+        LeaveTo("LevelSelect");
+    }
+
+    public void GoToMainMenu()
+    {
+        LeaveTo("MainMenu");
+    }
+
+    void LeaveTo(string sceneName)
+    {
+        GameManager.instance.MainMenuReset();
+        if (LevelLoader.instance)
+        {
+            LevelLoader.instance.LoadScene(sceneName);
+        }
+        else
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+        }
+    }
 }

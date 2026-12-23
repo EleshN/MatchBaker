@@ -28,6 +28,7 @@ public class CalendarDay : MonoBehaviour
     [SerializeField]
     private int level;
     private bool open = false;
+    private bool completed = false;
 
     void OnEnable()
     {
@@ -53,16 +54,17 @@ public class CalendarDay : MonoBehaviour
     public void CheckOpen()
     {
         LevelData ld = SaveData.GetLevelData();
-        bool changed = open != ld.completed[level];
-        open = ld.completed[level];
+        bool wasCompleted = completed;
+        completed = ld.completed[level];
+        open = completed || level == 0 || ld.completed[level - 1];
         scoreText.SetText(ld.scores[level].ToString());
         door.sprite = open ? openDoor : closedDoor;
         littleGuy.gameObject.SetActive(open);
-        levelText.gameObject.SetActive(!open);
-        scoreText.gameObject.SetActive(open);
+        levelText.gameObject.SetActive(!completed);
+        scoreText.gameObject.SetActive(completed);
 
         // play after the score object is active; Animation won't play on an inactive GameObject
-        if (changed && open)
+        if (completed && !wasCompleted)
         {
             scoreText.GetComponent<Animation>().Play("Whomp");
         }
@@ -70,7 +72,7 @@ public class CalendarDay : MonoBehaviour
 
     public void GoToLevel()
     {
-        if (!open) return;
+        if (!open) return; // comment this line out if you want to be able to select any level
         LevelLoader.instance.LoadScene("Level" + level.ToString());
         
     }
