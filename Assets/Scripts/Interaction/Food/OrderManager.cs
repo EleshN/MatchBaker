@@ -34,6 +34,12 @@ public class OrderManager : MonoBehaviour
     int canvasSortingOrder = 10;
 
     [SerializeField]
+    float slideSharpness = 10f;
+
+    [SerializeField]
+    float hiddenGap = 20f;
+
+    [SerializeField]
     Rect npcArea = new Rect(0.06f, 0.24f, 0.46f, 0.72f);
 
     [SerializeField]
@@ -44,9 +50,12 @@ public class OrderManager : MonoBehaviour
         public CustomerBehavior requester;
         public GameObject banner;
         public Image background;
+        public RectTransform rect;
+        public Vector2 target;
     }
 
     readonly List<Order> orders = new List<Order>();
+    readonly List<Order> leaving = new List<Order>();
     RectTransform root;
     LineBehavior line;
 
@@ -121,15 +130,21 @@ public class OrderManager : MonoBehaviour
         order.background = order.banner.GetComponent<Image>();
         order.background.preserveAspect = true;
         order.background.raycastTarget = false;
+        bool lastWasGreen = orders.Count > 0 && orders[orders.Count - 1].background.sprite == greenBanner;
+        order.background.sprite = lastWasGreen ? redBanner : greenBanner;
 
-        RectTransform rect = (RectTransform)order.banner.transform;
-        rect.sizeDelta = bannerSize;
+        order.rect = (RectTransform)order.banner.transform;
+        order.rect.sizeDelta = bannerSize;
+        float pivotX = rightSide ? 1f : 0f;
+        order.rect.anchorMin = order.rect.anchorMax = new Vector2(pivotX, 1f);
+        order.rect.pivot = new Vector2(pivotX, 1f);
 
         AddPicture(order.banner.transform, "NPC", NpcSprite(requester.LoverType), npcArea);
         AddPicture(order.banner.transform, "Food", requester.LoverFavoriteFood ? requester.LoverFavoriteFood.CookedImage : null, foodArea);
 
         orders.Add(order);
         Relayout();
+        order.rect.anchoredPosition = new Vector2(order.target.x, HiddenY());
     }
 
     public void RemoveOrder(CustomerBehavior requester)
@@ -137,8 +152,7 @@ public class OrderManager : MonoBehaviour
         Order order = orders.Find(o => o.requester == requester);
         if (order != null)
         {
-            Destroy(order.banner);
-            orders.Remove(order);
+            Leave(order);
         }
         PruneMissing();
         Relayout();
@@ -150,8 +164,38 @@ public class OrderManager : MonoBehaviour
         {
             if (!orders[i].requester)
             {
-                Destroy(orders[i].banner);
-                orders.RemoveAt(i);
+                Leave(orders[i]);
+            }
+        }
+    }
+
+    void Leave(Order order)
+    {
+        orders.Remove(order);
+        order.target = new Vector2(order.rect.anchoredPosition.x, HiddenY());
+        leaving.Add(order);
+    }
+
+    float HiddenY()
+    {
+        return bannerSize.y + hiddenGap;
+    }
+
+    void Update()
+    {
+        float t = 1f - Mathf.Exp(-slideSharpness * Time.deltaTime);
+        foreach (Order order in orders)
+        {
+            order.rect.anchoredPosition = Vector2.Lerp(order.rect.anchoredPosition, order.target, t);
+        }
+        for (int i = leaving.Count - 1; i >= 0; i--)
+        {
+            Order order = leaving[i];
+            order.rect.anchoredPosition = Vector2.Lerp(order.rect.anchoredPosition, order.target, t);
+            if (order.target.y - order.rect.anchoredPosition.y < 1f)
+            {
+                Destroy(order.banner);
+                leaving.RemoveAt(i);
             }
         }
     }
@@ -159,16 +203,10 @@ public class OrderManager : MonoBehaviour
     void Relayout()
     {
         float x = edgeMargin;
-        float pivotX = rightSide ? 1f : 0f;
         for (int i = 0; i < orders.Count; i++)
         {
-            RectTransform rect = (RectTransform)orders[i].banner.transform;
-            rect.anchorMin = rect.anchorMax = new Vector2(pivotX, 1f);
-            rect.pivot = new Vector2(pivotX, 1f);
-            rect.anchoredPosition = new Vector2(rightSide ? -x : x, 0f);
+            orders[i].target = new Vector2(rightSide ? -x : x, 0f);
             x += bannerSize.x + bannerSpacing;
-
-            orders[i].background.sprite = i % 2 == 0 ? greenBanner : redBanner;
         }
     }
 
