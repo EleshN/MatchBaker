@@ -144,7 +144,7 @@ MonoBehaviour:
   - {fileID: 4965705141142448795}
   MinCookTime: 6
   WarningTime: 12
-  MaxCookTime: 15
+  MaxCookTime: 1000
   timeTracker: {fileID: 7115705456272586824}
   Giver: {fileID: 3620850559805971524}
   Takers:
@@ -173,6 +173,7 @@ MonoBehaviour:
     loop: 0
     useProximity: 0
   SeparateTakeGive: 0
+  BurnObject: {fileID: 0}
 --- !u!61 &7971983383960069453
 BoxCollider2D:
   m_ObjectHideFlags: 0
