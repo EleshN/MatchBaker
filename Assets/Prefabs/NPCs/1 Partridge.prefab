@@ -182,10 +182,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3661764791901004384}
+  - component: {fileID: 216117010755728307}
   - component: {fileID: 7405355863278463468}
   - component: {fileID: 6888621895594637918}
   - component: {fileID: 6853116674674155307}
-  - component: {fileID: 216117010755728307}
   - component: {fileID: 6370487041866571338}
   - component: {fileID: 5589443221331371155}
   m_Layer: 0
@@ -209,8 +209,34 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3861665291914605367}
+  - {fileID: 550298270903303665}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &216117010755728307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7886812656155428333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0d6644571574089a8020f70052116e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MyType: 0
+  favoriteFood: {fileID: 0}
+  alwaysBaited: 0
+  speed: 2
+  walkTime: {x: 0.5, y: 1}
+  waitTime: {x: 1, y: 2}
+  baitedSpeedMultiplier: 1.5
+  minFollowDistance: 1
+  ThoughtBubble: {fileID: 5878032337461046500}
+  ThoughtbubbleFood: {fileID: 5977764059738019467}
+  LoverFavoriteFood: {fileID: 0}
+  LoverType: 0
+  DialogueClickSystem: {fileID: 4740915471832108830}
 --- !u!212 &7405355863278463468
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -333,27 +359,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 4.5, y: 5}
   m_EdgeRadius: 0
---- !u!114 &216117010755728307
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7886812656155428333}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa0d6644571574089a8020f70052116e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  favoriteFood: {fileID: 0}
-  alwaysBaited: 0
-  speed: 2
-  walkTime: {x: 0.5, y: 1}
-  waitTime: {x: 1, y: 2}
-  baitedSpeedMultiplier: 1.5
-  minFollowDistance: 1
-  ThoughtBubble: {fileID: 5878032337461046500}
-  ThoughtbubbleFood: {fileID: 5977764059738019467}
 --- !u!114 &6370487041866571338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -383,3 +388,90 @@ SortingGroup:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_SortAtRoot: 0
+--- !u!1001 &6395888326131724159
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3661764791901004384}
+    m_Modifications:
+    - target: {fileID: 1804218365797130337, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_Name
+      value: NPCDialoguer
+      objectReference: {fileID: 0}
+    - target: {fileID: 1804218365797130337, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4053385593315120224, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_Size.x
+      value: 31.71086
+      objectReference: {fileID: 0}
+    - target: {fileID: 4053385593315120224, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_Size.y
+      value: 44.049545
+      objectReference: {fileID: 0}
+    - target: {fileID: 4053385593315120224, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.08568478
+      objectReference: {fileID: 0}
+    - target: {fileID: 4053385593315120224, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_Offset.y
+      value: 2.8276148
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+--- !u!4 &550298270903303665 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+  m_PrefabInstance: {fileID: 6395888326131724159}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4740915471832108830 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1804218365797130337, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+  m_PrefabInstance: {fileID: 6395888326131724159}
+  m_PrefabAsset: {fileID: 0}

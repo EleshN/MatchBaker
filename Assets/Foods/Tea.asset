@@ -16,4 +16,4 @@ MonoBehaviour:
   RawImage: {fileID: 21300000, guid: 1727432e45f7c4ac9886d987be047ddf, type: 3}
   CookedImage: {fileID: 21300000, guid: 1727432e45f7c4ac9886d987be047ddf, type: 3}
   OvercookedImage: {fileID: 21300000, guid: 1727432e45f7c4ac9886d987be047ddf, type: 3}
-  FoodName: Tea
+  FoodName: Tea!

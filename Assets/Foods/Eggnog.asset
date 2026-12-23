@@ -16,4 +16,4 @@ MonoBehaviour:
   RawImage: {fileID: 21300000, guid: 25a6c5c9e100b40fbb2b607cb4113887, type: 3}
   CookedImage: {fileID: 21300000, guid: 25a6c5c9e100b40fbb2b607cb4113887, type: 3}
   OvercookedImage: {fileID: 21300000, guid: 25a6c5c9e100b40fbb2b607cb4113887, type: 3}
-  FoodName: Eggnog
+  FoodName: Eggnog!

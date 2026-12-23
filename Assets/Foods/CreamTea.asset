@@ -16,4 +16,4 @@ MonoBehaviour:
   RawImage: {fileID: 21300000, guid: e42d063371f98416789dc4b3c36de985, type: 3}
   CookedImage: {fileID: 21300000, guid: e42d063371f98416789dc4b3c36de985, type: 3}
   OvercookedImage: {fileID: 21300000, guid: e42d063371f98416789dc4b3c36de985, type: 3}
-  FoodName: CreamTea
+  FoodName: Tea With Cream!

@@ -38,6 +38,63 @@ public class FoodManager : MonoBehaviour
         return CookedTypes.Contains(food);
     }
 
+    static List<ScriptableFood.FoodType> DesirableFoods =
+    new List<ScriptableFood.FoodType>{
+        ScriptableFood.FoodType.CHOCCOOKIE,
+        ScriptableFood.FoodType.GINGCOOKIE,
+        ScriptableFood.FoodType.SUGARCOOKIE,
+        ScriptableFood.FoodType.BLUEPIE,
+        ScriptableFood.FoodType.PUMPPIE,
+        ScriptableFood.FoodType.STRAWPIE,
+        ScriptableFood.FoodType.COCOA,
+        ScriptableFood.FoodType.TEA,
+        ScriptableFood.FoodType.EGGNOG,
+        ScriptableFood.FoodType.CREAMCOCOA,
+        ScriptableFood.FoodType.CREAMTEA,
+        ScriptableFood.FoodType.CREAMEGGNOG,
+        ScriptableFood.FoodType.MARSHCOCOA,
+        ScriptableFood.FoodType.MARSHTEA,
+        ScriptableFood.FoodType.MARSHEGGNOG
+    };
+
+    public static List<ScriptableFood.FoodType> GetDesirableFoods()
+    {
+        return DesirableFoods;
+    }
+
+    [SerializeField]
+    List<ScriptableFood> AllFoods;
+
+    public ScriptableFood TypeToFood(ScriptableFood.FoodType foodType)
+    {
+        foreach (ScriptableFood s in AllFoods)
+        {
+            if (s.MyType == foodType)
+            {
+                return s;
+            }
+        }
+        Debug.Log("Could not find a food of type " + foodType);
+        return AllFoods[0];
+    }
+
+    public ScriptableFood NameToFood(string name)
+    {
+        foreach (ScriptableFood s in AllFoods)
+        {
+            if (s.FoodName == name)
+            {
+                return s;
+            }
+            else
+            {
+                Debug.Log("Food name was " + s.name + " not " + name);
+            }
+        }
+        Debug.Log("Could not find a food of name " + name);
+        return AllFoods[0];
+    }
+
     private void Awake()
     {
         if (instance == null)
@@ -187,4 +244,6 @@ public class FoodManager : MonoBehaviour
         }
         return false;
     }
+
+
 }

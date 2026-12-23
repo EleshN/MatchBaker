@@ -182,10 +182,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5131815283063060611}
+  - component: {fileID: 8988951558301866708}
   - component: {fileID: 3436306435244057831}
   - component: {fileID: 765685505153360455}
   - component: {fileID: 1532965866704915521}
-  - component: {fileID: 8988951558301866708}
   - component: {fileID: 5839864018536074220}
   m_Layer: 0
   m_Name: 9 Ladies Dancing
@@ -207,9 +207,35 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8487385516103302400}
   - {fileID: 2528297682414458220}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8988951558301866708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6190594567272301638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0d6644571574089a8020f70052116e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MyType: 8
+  favoriteFood: {fileID: 0}
+  alwaysBaited: 0
+  speed: 2
+  walkTime: {x: 0.5, y: 1}
+  waitTime: {x: 1, y: 2}
+  baitedSpeedMultiplier: 1.5
+  minFollowDistance: 1
+  ThoughtBubble: {fileID: 3916059948052790243}
+  ThoughtbubbleFood: {fileID: 553713586379550910}
+  LoverFavoriteFood: {fileID: 0}
+  LoverType: 0
+  DialogueClickSystem: {fileID: 3720343780015394799}
 --- !u!212 &3436306435244057831
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -332,27 +358,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 4.5, y: 5}
   m_EdgeRadius: 0
---- !u!114 &8988951558301866708
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6190594567272301638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa0d6644571574089a8020f70052116e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  favoriteFood: {fileID: 0}
-  alwaysBaited: 0
-  speed: 2
-  walkTime: {x: 0.5, y: 1}
-  waitTime: {x: 1, y: 2}
-  baitedSpeedMultiplier: 1.5
-  minFollowDistance: 1
-  ThoughtBubble: {fileID: 3916059948052790243}
-  ThoughtbubbleFood: {fileID: 553713586379550910}
 --- !u!114 &5839864018536074220
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -370,3 +375,90 @@ MonoBehaviour:
   sideOffset: 1
   zoomedSize: 2.5
   zoomDuration: 0.5
+--- !u!1001 &3073865073420414862
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5131815283063060611}
+    m_Modifications:
+    - target: {fileID: 1804218365797130337, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_Name
+      value: NPCDialoguer
+      objectReference: {fileID: 0}
+    - target: {fileID: 1804218365797130337, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4053385593315120224, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_Size.x
+      value: 31.71086
+      objectReference: {fileID: 0}
+    - target: {fileID: 4053385593315120224, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_Size.y
+      value: 44.049545
+      objectReference: {fileID: 0}
+    - target: {fileID: 4053385593315120224, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.08568478
+      objectReference: {fileID: 0}
+    - target: {fileID: 4053385593315120224, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_Offset.y
+      value: 2.8276148
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+--- !u!1 &3720343780015394799 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1804218365797130337, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+  m_PrefabInstance: {fileID: 3073865073420414862}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8487385516103302400 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+  m_PrefabInstance: {fileID: 3073865073420414862}
+  m_PrefabAsset: {fileID: 0}

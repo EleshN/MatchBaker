@@ -16,4 +16,4 @@ MonoBehaviour:
   RawImage: {fileID: 21300000, guid: 16e41238c67e94b10a54b14a706918da, type: 3}
   CookedImage: {fileID: 21300000, guid: 16e41238c67e94b10a54b14a706918da, type: 3}
   OvercookedImage: {fileID: 21300000, guid: 16e41238c67e94b10a54b14a706918da, type: 3}
-  FoodName: MarshCocoa
+  FoodName: Hot Cocoa With Marshmallows!

@@ -28,13 +28,22 @@ public class MatchBehavior : MonoBehaviour
         line = FindFirstObjectByType<LineBehavior>();
     }
 
-    private void OnTriggerEnter2D(Collider2D other) {
+    private void OnTriggerEnter2D(Collider2D other)
+    {
         CustomerBehavior customer = GetComponent<CustomerBehavior>();
         CustomerBehavior otherCustomer = other.gameObject.GetComponent<CustomerBehavior>();
-        if (customer && customer.IsBaited() && otherCustomer && otherCustomer.IsServed())
+        if (otherCustomer)
         {
-            StartCoroutine(MwahCutscene(customer, otherCustomer));
+            print("Gameobject " + gameObject.name + " found " + otherCustomer.gameObject.name);
+            if (otherCustomer.LoverType == customer.MyType && otherCustomer.LoverFavoriteFood == customer.favoriteFood)
+            {
+                if (customer && customer.IsBaited() && otherCustomer && otherCustomer.IsServed())
+                {
+                    StartCoroutine(MwahCutscene(customer, otherCustomer));
+                }
+            }
         }
+
     }
 
     IEnumerator MwahCutscene(CustomerBehavior customer, CustomerBehavior otherCustomer)

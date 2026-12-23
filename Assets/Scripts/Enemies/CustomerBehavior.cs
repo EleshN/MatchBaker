@@ -6,7 +6,10 @@ using UnityEngine;
 public class CustomerBehavior : MonoBehaviour
 {
     [SerializeField]
-    ScriptableFood favoriteFood;
+    public LineBehavior.NPCType MyType;
+
+    [SerializeField]
+    public ScriptableFood favoriteFood;
 
     // for testing
     [SerializeField]
@@ -52,6 +55,14 @@ public class CustomerBehavior : MonoBehaviour
     Vector3 wanderOrigin;
     Vector3 lineTarget;
 
+    [Header("Line member preferences")]
+    [SerializeField]
+    public ScriptableFood LoverFavoriteFood;
+    [SerializeField]
+    public LineBehavior.NPCType LoverType;
+    [SerializeField]//Has clickable, box collider 2d, dialogue trigger
+    //Starts disabled
+    GameObject DialogueClickSystem;
 
     void Awake()
     {
@@ -72,6 +83,17 @@ public class CustomerBehavior : MonoBehaviour
             col.isTrigger = true;
         }
 
+    }
+
+    public void InitializeLineWaiter(LineBehavior.NPCType betrothed, string betrothedFood)
+    {
+        LoverType = betrothed;
+        LoverFavoriteFood = FoodManager.instance.NameToFood(betrothedFood);
+        DialogueClickSystem.GetComponent<DialogueTrigger>().dialogue.sentences[0] =
+            DialogueFragments.lookups[(int)betrothed + 1] + betrothedFood;
+        DialogueClickSystem.SetActive(true);
+        ThoughtBubble.SetActive(false);
+        ThoughtBubble.SetActive(false);
     }
 
     void Start()
@@ -191,16 +213,19 @@ public class CustomerBehavior : MonoBehaviour
 
     public void CalibrateThoughtSprite()
     {
-        if (FoodManager.instance.HasFood(favoriteFood.MyType))
+        if (FoodManager.instance && favoriteFood)
         {
-            ThoughtBubble.SetActive(true);
-            ThoughtbubbleFood.GetComponent<SpriteRenderer>().sprite = favoriteFood.CookedImage;
-            ThoughtbubbleFood.SetActive(true);
-        }
-        else
-        {
-            ThoughtBubble.SetActive(false);
-            ThoughtBubble.SetActive(false);
+            if (FoodManager.instance.HasFood(favoriteFood.MyType))
+            {
+                ThoughtBubble.SetActive(true);
+                ThoughtbubbleFood.GetComponent<SpriteRenderer>().sprite = favoriteFood.CookedImage;
+                ThoughtbubbleFood.SetActive(true);
+            }
+            else
+            {
+                ThoughtBubble.SetActive(false);
+                ThoughtBubble.SetActive(false);
+            }
         }
     }
 

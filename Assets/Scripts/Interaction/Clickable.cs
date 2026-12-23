@@ -26,7 +26,6 @@ public class Clickable : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        Debug.Log("Clickable Init");
         if (!clickableNow) // condition so that we dont trigger a race and like enable with the trigger before this resolves
         {
             MakeNotClickable();
@@ -61,7 +60,6 @@ public class Clickable : MonoBehaviour
     {
         if (_currCooldown <= 0)
         {
-            Debug.Log("Making clickable");
             clickableNow = true;
             myButton.enabled = true;
             foreach (GameObject g in EnableIfClickable)
@@ -73,7 +71,6 @@ public class Clickable : MonoBehaviour
 
     public void MakeNotClickable()
     {
-        Debug.Log("Making not clickable");
         clickableNow = false;
         if (myButton)
         {
