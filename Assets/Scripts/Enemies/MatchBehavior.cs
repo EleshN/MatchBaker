@@ -34,7 +34,6 @@ public class MatchBehavior : MonoBehaviour
         CustomerBehavior otherCustomer = other.gameObject.GetComponent<CustomerBehavior>();
         if (otherCustomer)
         {
-            print("Gameobject " + gameObject.name + " found " + otherCustomer.gameObject.name);
             if (otherCustomer.LoverType == customer.MyType && otherCustomer.LoverFavoriteFood == customer.favoriteFood)
             {
                 if (customer && customer.IsBaited() && otherCustomer && otherCustomer.IsServed())
@@ -51,7 +50,6 @@ public class MatchBehavior : MonoBehaviour
         CustomerBehavior otherCustomer = collision.gameObject.GetComponent<CustomerBehavior>();
         if (otherCustomer)
         {
-            print("Gameobject " + gameObject.name + " found " + otherCustomer.gameObject.name);
             if (otherCustomer.LoverType == customer.MyType && otherCustomer.LoverFavoriteFood == customer.favoriteFood)
             {
                 if (customer && customer.IsBaited() && otherCustomer && otherCustomer.IsServed())

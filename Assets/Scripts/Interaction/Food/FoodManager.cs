@@ -88,10 +88,8 @@ public class FoodManager : MonoBehaviour
             }
             else
             {
-                Debug.Log("Food name was " + s.name + " not " + name);
             }
         }
-        Debug.Log("Could not find a food of name " + name);
         return AllFoods[0];
     }
 

@@ -98,6 +98,12 @@ public class CustomerBehavior : MonoBehaviour
 
     void Start()
     {
+        if (favoriteFood == null)
+        {
+            //If no fav food, get a random one
+            List<ScriptableFood.FoodType> foods = FoodManager.GetDesirableFoods();
+            favoriteFood = FoodManager.instance.TypeToFood(foods[Random.Range(0, foods.Count)]);
+        }
         CalibrateThoughtSprite();
     }
 

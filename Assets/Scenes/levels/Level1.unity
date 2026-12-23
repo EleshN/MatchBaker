@@ -219,7 +219,7 @@ PrefabInstance:
     - target: {fileID: 5077782389930722651, guid: 72079f112f71450f945c3e0254ffedbd, type: 3}
       propertyPath: favoriteFood
       value: 
-      objectReference: {fileID: 11400000, guid: 6f383dcef3e84468ea1d7f4635ace21d, type: 2}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -406,7 +406,7 @@ PrefabInstance:
     - target: {fileID: 5077782389930722651, guid: 72079f112f71450f945c3e0254ffedbd, type: 3}
       propertyPath: favoriteFood
       value: 
-      objectReference: {fileID: 11400000, guid: 9f0f67d7417ec42ddbe9db9d42c45d3b, type: 2}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -467,7 +467,7 @@ PrefabInstance:
     - target: {fileID: 5077782389930722651, guid: 72079f112f71450f945c3e0254ffedbd, type: 3}
       propertyPath: favoriteFood
       value: 
-      objectReference: {fileID: 11400000, guid: 6f383dcef3e84468ea1d7f4635ace21d, type: 2}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
