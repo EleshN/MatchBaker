@@ -23,7 +23,75 @@ public class FoodManager : MonoBehaviour
     [SerializeField] Sound popSound;
     [SerializeField] Sound trashSound;
 
+    static List<ScriptableFood.FoodType> CookedTypes =
+    new List<ScriptableFood.FoodType>{
+        ScriptableFood.FoodType.CHOCCOOKIE,
+        ScriptableFood.FoodType.GINGCOOKIE,
+        ScriptableFood.FoodType.SUGARCOOKIE,
+        ScriptableFood.FoodType.BLUEPIE,
+        ScriptableFood.FoodType.PUMPPIE,
+        ScriptableFood.FoodType.STRAWPIE
+    };
 
+    public static bool IsCookedFood(ScriptableFood.FoodType food)
+    {
+        return CookedTypes.Contains(food);
+    }
+
+    static List<ScriptableFood.FoodType> DesirableFoods =
+    new List<ScriptableFood.FoodType>{
+        ScriptableFood.FoodType.CHOCCOOKIE,
+        ScriptableFood.FoodType.GINGCOOKIE,
+        ScriptableFood.FoodType.SUGARCOOKIE,
+        ScriptableFood.FoodType.BLUEPIE,
+        ScriptableFood.FoodType.PUMPPIE,
+        ScriptableFood.FoodType.STRAWPIE,
+        ScriptableFood.FoodType.COCOA,
+        ScriptableFood.FoodType.TEA,
+        ScriptableFood.FoodType.EGGNOG,
+        ScriptableFood.FoodType.CREAMCOCOA,
+        ScriptableFood.FoodType.CREAMTEA,
+        ScriptableFood.FoodType.CREAMEGGNOG,
+        ScriptableFood.FoodType.MARSHCOCOA,
+        ScriptableFood.FoodType.MARSHTEA,
+        ScriptableFood.FoodType.MARSHEGGNOG
+    };
+
+    public static List<ScriptableFood.FoodType> GetDesirableFoods()
+    {
+        return DesirableFoods;
+    }
+
+    [SerializeField]
+    List<ScriptableFood> AllFoods;
+
+    public ScriptableFood TypeToFood(ScriptableFood.FoodType foodType)
+    {
+        foreach (ScriptableFood s in AllFoods)
+        {
+            if (s.MyType == foodType)
+            {
+                return s;
+            }
+        }
+        Debug.Log("Could not find a food of type " + foodType);
+        return AllFoods[0];
+    }
+
+    public ScriptableFood NameToFood(string name)
+    {
+        foreach (ScriptableFood s in AllFoods)
+        {
+            if (s.FoodName == name)
+            {
+                return s;
+            }
+            else
+            {
+            }
+        }
+        return AllFoods[0];
+    }
 
     private void Awake()
     {
@@ -152,4 +220,28 @@ public class FoodManager : MonoBehaviour
         }
         return toReturn;
     }
+
+    public bool HasFood(ScriptableFood.FoodType whichFood)
+    {
+        if (leftFood.MyType == whichFood || rightFood.MyType == whichFood)
+        {
+            if (FoodManager.IsCookedFood(whichFood))
+            {
+                if (
+                    (leftFood.MyType == whichFood && leftLevel == ScriptableFood.FoodLevel.COOKED) ||
+                    (rightFood.MyType == whichFood && rightLevel == ScriptableFood.FoodLevel.COOKED)
+                )
+                {
+                    return true;
+                }
+            }
+            else
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
 }

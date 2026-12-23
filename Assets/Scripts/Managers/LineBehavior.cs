@@ -1,5 +1,5 @@
+using System;
 using System.Collections.Generic;
-using System.Dynamic;
 using UnityEngine;
 
 public class LineBehavior : MonoBehaviour
@@ -7,8 +7,21 @@ public class LineBehavior : MonoBehaviour
     [SerializeField]
     List<CustomerBehavior> customerPrefabs = new List<CustomerBehavior>();
 
-    [SerializeField]
-    int startingCustomerCount = 3;
+    public enum NPCType
+    {
+        PARTRIDGE,
+        DOVE,
+        HEN,
+        CALLINGBIRD,
+        RING,
+        GOOSE,
+        SWAN,
+        COW,
+        LADY,
+        LORD,
+        PIPER,
+        DRUM
+    }
 
     [SerializeField]
     Vector3 offset;
@@ -19,6 +32,34 @@ public class LineBehavior : MonoBehaviour
     [SerializeField]
     readonly float frontLineDelayTime = 4f;
 
+    [Header("Level Construction")]
+    [SerializeField]
+    List<LineBehavior.NPCType> LineMembers;
+    [SerializeField]
+    List<LineBehavior.NPCType> BetrothedNPCs;
+    [SerializeField, Dropdown(
+        "Blueberry Pie!", "Strawberry Pie!", "Pumpkin Pie!",
+        "Chocolate Chip Cookies!", "Gingerbread Cookies!", "Sugar Cookies!",
+        "Hot Cocoa!", "Tea!", "Eggnog!",
+        "Hot Cocoa With Marshmallows!", "Tea With Marshmallows!", "Eggnog With Marshmallows!",
+        "Hot Cocoa With Cream!", "Tea With Cream!", "Eggnog With Cream!"
+        )]
+    List<string> BetrothedFoods;
+
+    private CustomerBehavior CustomerTypeToPrefab(LineBehavior.NPCType type)
+    {
+        foreach (CustomerBehavior cb in customerPrefabs)
+        {
+            if (cb.MyType == type)
+            {
+                return cb;
+            }
+        }
+        Debug.Log("Did not find a a customer with type " + type);
+        return customerPrefabs[0];
+    }
+
+
     Queue<CustomerBehavior> line = new Queue<CustomerBehavior>();
 
     void Start()
@@ -26,10 +67,11 @@ public class LineBehavior : MonoBehaviour
         line.Clear();
 
         Vector3 position = transform.position;
-        for (int i = 0; i < startingCustomerCount && customerPrefabs.Count > 0; i++)
+        for (int i = 0; i < LineMembers.Count; i++)
         {
-            CustomerBehavior prefab = customerPrefabs[Random.Range(0, customerPrefabs.Count)];
+            CustomerBehavior prefab = CustomerTypeToPrefab(LineMembers[i]);
             CustomerBehavior customer = Instantiate(prefab, position, Quaternion.identity);
+            customer.InitializeLineWaiter(BetrothedNPCs[i], BetrothedFoods[i]);
             line.Enqueue(customer);
             customer.EnterLine(position);
             position -= offset;

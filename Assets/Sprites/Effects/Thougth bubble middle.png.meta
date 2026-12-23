@@ -167,7 +167,9 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Thougth bubble middle_0: 7553481550261688117
+      Thougth bubble middle_1: -2520017560073016598
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -65,12 +65,35 @@ public class MatchBehavior : MonoBehaviour
         line = FindFirstObjectByType<LineBehavior>();
     }
 
-    private void OnTriggerEnter2D(Collider2D other) {
+    private void OnTriggerEnter2D(Collider2D other)
+    {
         CustomerBehavior customer = GetComponent<CustomerBehavior>();
         CustomerBehavior otherCustomer = other.gameObject.GetComponent<CustomerBehavior>();
-        if (customer && customer.IsBaited() && otherCustomer && otherCustomer.IsServed())
+        if (otherCustomer)
         {
-            StartCoroutine(MwahCutscene(customer, otherCustomer));
+            if (otherCustomer.LoverType == customer.MyType && otherCustomer.LoverFavoriteFood == customer.favoriteFood)
+            {
+                if (customer && customer.IsBaited() && otherCustomer && otherCustomer.IsServed())
+                {
+                    StartCoroutine(MwahCutscene(customer, otherCustomer));
+                }
+            }
+        }
+
+    }
+    private void OTriggerStay2D(Collider2D collision)
+    {
+        CustomerBehavior customer = GetComponent<CustomerBehavior>();
+        CustomerBehavior otherCustomer = collision.gameObject.GetComponent<CustomerBehavior>();
+        if (otherCustomer)
+        {
+            if (otherCustomer.LoverType == customer.MyType && otherCustomer.LoverFavoriteFood == customer.favoriteFood)
+            {
+                if (customer && customer.IsBaited() && otherCustomer && otherCustomer.IsServed())
+                {
+                    StartCoroutine(MwahCutscene(customer, otherCustomer));
+                }
+            }
         }
     }
 

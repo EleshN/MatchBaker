@@ -16,4 +16,4 @@ MonoBehaviour:
   RawImage: {fileID: 21300000, guid: aaf30251e196a4faf820aee51268702c, type: 3}
   CookedImage: {fileID: 21300000, guid: aaf30251e196a4faf820aee51268702c, type: 3}
   OvercookedImage: {fileID: 21300000, guid: aaf30251e196a4faf820aee51268702c, type: 3}
-  FoodName: Cocoa
+  FoodName: Hot Cocoa!

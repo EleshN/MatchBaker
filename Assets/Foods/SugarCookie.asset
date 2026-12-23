@@ -15,6 +15,5 @@ MonoBehaviour:
   MyType: 4
   RawImage: {fileID: 21300000, guid: a71ed2d6120a548c89547ae474d87142, type: 3}
   CookedImage: {fileID: 21300000, guid: 8408d44c638d44de8b03f7534e950ae2, type: 3}
-  OvercookedImage: {fileID: 2858826479175838723, guid: 9625a1cb71df940fcab54dd3c0606d09, type: 3}
-  DecoratedImage: {fileID: 0}
-  FoodName: SugarCookie
+  OvercookedImage: {fileID: 21300000, guid: 09ab3dc03d0de480db1ed0df53061323, type: 3}
+  FoodName: Sugar Cookies!

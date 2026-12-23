@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 378a1b8302b01467fa5cfb6f6d1c19ba, type: 3}
   m_Name: Crust
   m_EditorClassIdentifier: 
-  MyType: 14
+  MyType: 15
   RawImage: {fileID: 21300000, guid: e0dd3ec80afe046e7a4a458e506af803, type: 3}
   CookedImage: {fileID: 21300000, guid: e0dd3ec80afe046e7a4a458e506af803, type: 3}
   OvercookedImage: {fileID: 21300000, guid: e0dd3ec80afe046e7a4a458e506af803, type: 3}

@@ -77,7 +77,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 1122081843, guid: ff18e9e1f66b446e7b623a4f933c57c7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -689,7 +689,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: -1091332288, guid: 6cd9584677c6442dea1528bb1868fa07, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -713,8 +713,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e37cd49ea6c54cccb0d7e99e272b7a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HorizSpeed: 8
-  VertSpeed: 5
+  HorizSpeed: 16
+  VertSpeed: 8
+  snow:
+    clip: {fileID: 0}
+    volume: 0.5
+    pitch: 1
+    loop: 0
+    useProximity: 0
 --- !u!50 &4877070529925465821
 Rigidbody2D:
   serializedVersion: 4
@@ -757,6 +763,41 @@ MonoBehaviour:
   NullFood: {fileID: 11400000, guid: 9c2439d8ac8554a63a8e3eaff9f3724f, type: 2}
   leftSprite: {fileID: 8418169820180556265}
   rightSprite: {fileID: 3022863789743392374}
+  popSound:
+    clip: {fileID: 0}
+    volume: 0.5
+    pitch: 1
+    loop: 0
+    useProximity: 0
+  trashSound:
+    clip: {fileID: 0}
+    volume: 0.5
+    pitch: 1
+    loop: 0
+    useProximity: 0
+  AllFoods:
+  - {fileID: 11400000, guid: 9c2439d8ac8554a63a8e3eaff9f3724f, type: 2}
+  - {fileID: 11400000, guid: af7089933cefb4fe685bfc4e58bcf987, type: 2}
+  - {fileID: 11400000, guid: a21132ee5c39444d7bb4efe13fde4c84, type: 2}
+  - {fileID: 11400000, guid: 119144c3efe814d6cbe941b3bff2bf27, type: 2}
+  - {fileID: 11400000, guid: 6f383dcef3e84468ea1d7f4635ace21d, type: 2}
+  - {fileID: 11400000, guid: 113ee66d5fb7a4eff99aaf3a4f5a534c, type: 2}
+  - {fileID: 11400000, guid: 655da980862594fd0a7ae41072ba7b0e, type: 2}
+  - {fileID: 11400000, guid: bbf48eb5f82ad4e799010b6c35a54433, type: 2}
+  - {fileID: 11400000, guid: 6c9116b60ec634573ba522b9684b3456, type: 2}
+  - {fileID: 11400000, guid: ebcc6d99bb15e47dcbe4133d825b6476, type: 2}
+  - {fileID: 11400000, guid: 7a7fc4a2bb3184742adb089678952eef, type: 2}
+  - {fileID: 11400000, guid: 9f0f67d7417ec42ddbe9db9d42c45d3b, type: 2}
+  - {fileID: 11400000, guid: f3fb86befa94246ad9856642f6907da8, type: 2}
+  - {fileID: 11400000, guid: afeb14f18adc44f908a3ebd9f82d32ef, type: 2}
+  - {fileID: 11400000, guid: bb0c452decb0740d09c745d9e7a31001, type: 2}
+  - {fileID: 11400000, guid: 3c57dca34cee6459b9b63539322f316c, type: 2}
+  - {fileID: 11400000, guid: fedaf055d96bd48fdb1a5473d4aa12bd, type: 2}
+  - {fileID: 11400000, guid: 34449022afb9848f3a23742db6932936, type: 2}
+  - {fileID: 11400000, guid: 54f9c07945ac040b78804cd02fbd8271, type: 2}
+  - {fileID: 11400000, guid: 45395a8f7641449dbb63ef964e6fdb9c, type: 2}
+  - {fileID: 11400000, guid: 453d5ca86105f4360ab6b5d8557574ae, type: 2}
+  - {fileID: 11400000, guid: 011073545f0cf46cd98942686f3a9227, type: 2}
 --- !u!210 &6176337674463701793
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -767,7 +808,7 @@ SortingGroup:
   m_Enabled: 1
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_SortAtRoot: 0
 --- !u!61 &3451069005434254729
 BoxCollider2D:

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 378a1b8302b01467fa5cfb6f6d1c19ba, type: 3}
   m_Name: BluePie
   m_EditorClassIdentifier: 
-  MyType: 18
+  MyType: 19
   RawImage: {fileID: 21300000, guid: b959ab4cdf3894e5f995160400f281d7, type: 3}
   CookedImage: {fileID: 21300000, guid: a5901242ff4404dd5a235f6b5478ffb7, type: 3}
-  OvercookedImage: {fileID: 2858826479175838723, guid: 9625a1cb71df940fcab54dd3c0606d09, type: 3}
-  FoodName: BluePie
+  OvercookedImage: {fileID: 21300000, guid: 09ab3dc03d0de480db1ed0df53061323, type: 3}
+  FoodName: Blueberry Pie!

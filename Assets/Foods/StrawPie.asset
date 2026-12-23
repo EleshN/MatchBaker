@@ -15,5 +15,5 @@ MonoBehaviour:
   MyType: 20
   RawImage: {fileID: 21300000, guid: 3d48bb3717dd448ce8e158ace1f2f592, type: 3}
   CookedImage: {fileID: 21300000, guid: 4d2eededb9bd54b50922687bae0aca93, type: 3}
-  OvercookedImage: {fileID: 21300000, guid: 4d2eededb9bd54b50922687bae0aca93, type: 3}
-  FoodName: StrawPie
+  OvercookedImage: {fileID: 21300000, guid: 09ab3dc03d0de480db1ed0df53061323, type: 3}
+  FoodName: Strawberry Pie!
