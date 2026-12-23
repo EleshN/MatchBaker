@@ -15,6 +15,5 @@ MonoBehaviour:
   MyType: 3
   RawImage: {fileID: 21300000, guid: f9e0fdcc951a34421aec165da80f76c1, type: 3}
   CookedImage: {fileID: 21300000, guid: 10c75f99f4f8f435380f6bd574f3485a, type: 3}
-  OvercookedImage: {fileID: 2858826479175838723, guid: 9625a1cb71df940fcab54dd3c0606d09, type: 3}
-  DecoratedImage: {fileID: 0}
+  OvercookedImage: {fileID: 21300000, guid: 09ab3dc03d0de480db1ed0df53061323, type: 3}
   FoodName: GingCookie
