@@ -101,6 +101,7 @@ GameObject:
   - component: {fileID: 3937253583427712827}
   - component: {fileID: 3990800105648636670}
   - component: {fileID: 2659512990703194141}
+  - component: {fileID: 7904969088267971822}
   m_Layer: 0
   m_Name: 7 Swan
   m_TagString: Untagged
@@ -194,7 +195,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: -6127057925711029356, guid: 3010604d72fa3401d9d89bafffcb0e8c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -299,6 +300,18 @@ MonoBehaviour:
   spotlightFloorOffset: -0.69
   kissingScale: 0.3
   kissingOffset: {x: 0, y: 1.25}
+--- !u!210 &7904969088267971822
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7754188113955972366}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_SortAtRoot: 0
 --- !u!1 &9107558428563375740
 GameObject:
   m_ObjectHideFlags: 0
@@ -456,6 +469,10 @@ PrefabInstance:
     - target: {fileID: 6873003029400244878, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8985703184174663535, guid: 943868802162d4fd5b62990dfe26129d, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

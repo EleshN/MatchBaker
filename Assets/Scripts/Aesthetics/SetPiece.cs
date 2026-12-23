@@ -30,7 +30,10 @@ public class SetPiece : Environmental
         Table,
         Tree,
         TreeShadow,
-        TreeSnow
+        TreeSnow,
+        StallSide,
+        StallGreen,
+        StallGreenSnow
     }
 
     public override string getSpriteName()

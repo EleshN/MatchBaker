@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3516491161691362127}
   - component: {fileID: 3402358227456860600}
   - component: {fileID: 5950499050924075562}
+  - component: {fileID: -4600825185828525135}
   m_Layer: 0
   m_Name: SetPiece
   m_TagString: Untagged
@@ -147,4 +148,60 @@ MonoBehaviour:
       sprite: {fileID: 21300000, guid: eadfd184f6b904a63a2c05106e33ca4e, type: 3}
     - name: TreeSnow
       sprite: {fileID: 21300000, guid: 44699524ef49e48ccb480b7be895b33e, type: 3}
+    - name: StallSide
+      sprite: {fileID: 21300000, guid: 4d19258c148aa4343bdea175286a9017, type: 3}
+    - name: StallGreen
+      sprite: {fileID: 21300000, guid: 4ecb2634142834236befa41853679196, type: 3}
+    - name: StallGreenSnow
+      sprite: {fileID: 21300000, guid: 1aa8ee22d5b594ebe9d6f984c2dab71c, type: 3}
   whichSprite: 0
+--- !u!60 &-4600825185828525135
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8163132731023906075}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 6, y: 6}
+    newSize: {x: 6, y: 6}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.19, y: -1.02}
+      - {x: -0.28, y: -1.5}
+      - {x: 0.53999996, y: -1.5}
+  m_UseDelaunayMesh: 0

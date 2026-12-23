@@ -75,7 +75,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 18be5eac1c5004b7bb8b4a2356ed4e59, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -187,6 +187,7 @@ GameObject:
   - component: {fileID: 8955465849706218655}
   - component: {fileID: 6379373882418381585}
   - component: {fileID: 377647617975821840}
+  - component: {fileID: 1499170516764468400}
   m_Layer: 0
   m_Name: 12 Drum
   m_TagString: Untagged
@@ -280,7 +281,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 2834194815924632905, guid: 11a1051d9691f4adaa0dc7b23e4488ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -385,6 +386,18 @@ MonoBehaviour:
   spotlightFloorOffset: -0.69
   kissingScale: 0.3
   kissingOffset: {x: 0, y: 1.25}
+--- !u!210 &1499170516764468400
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7661805838330864002}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_SortAtRoot: 0
 --- !u!1001 &2614448061564721405
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -75,7 +75,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 18be5eac1c5004b7bb8b4a2356ed4e59, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -101,6 +101,7 @@ GameObject:
   - component: {fileID: 6353624534190390674}
   - component: {fileID: 4460021157607674011}
   - component: {fileID: 7769201721473069689}
+  - component: {fileID: 1672286768279627268}
   m_Layer: 0
   m_Name: 6 Goose
   m_TagString: Untagged
@@ -194,7 +195,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: -2589803226945397928, guid: dbda39303ed124283a9385d7e50a23a0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -299,6 +300,18 @@ MonoBehaviour:
   spotlightFloorOffset: -0.69
   kissingScale: 0.3
   kissingOffset: {x: 0, y: 1.25}
+--- !u!210 &1672286768279627268
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4373732542458276667}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_SortAtRoot: 0
 --- !u!1 &8526888000596547804
 GameObject:
   m_ObjectHideFlags: 0
