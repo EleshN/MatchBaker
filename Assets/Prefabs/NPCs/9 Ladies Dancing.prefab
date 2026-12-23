@@ -161,7 +161,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 18be5eac1c5004b7bb8b4a2356ed4e59, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -187,6 +187,7 @@ GameObject:
   - component: {fileID: 765685505153360455}
   - component: {fileID: 1532965866704915521}
   - component: {fileID: 5839864018536074220}
+  - component: {fileID: 9197701599178987255}
   m_Layer: 0
   m_Name: 9 Ladies Dancing
   m_TagString: Untagged
@@ -280,7 +281,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 3257672702028997537, guid: befb9f99481e9467fa8492b3096808b4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -385,6 +386,18 @@ MonoBehaviour:
   spotlightFloorOffset: -0.69
   kissingScale: 0.3
   kissingOffset: {x: 0, y: 1.25}
+--- !u!210 &9197701599178987255
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6190594567272301638}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_SortAtRoot: 0
 --- !u!1001 &3073865073420414862
 PrefabInstance:
   m_ObjectHideFlags: 0

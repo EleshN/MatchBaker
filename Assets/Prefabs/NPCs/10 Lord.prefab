@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7109017005819531125}
   - component: {fileID: 6152490712044612961}
   - component: {fileID: 2656532234868069456}
+  - component: {fileID: 2602993760955206321}
   m_Layer: 0
   m_Name: 10 Lord
   m_TagString: Untagged
@@ -107,7 +108,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 7475515400403203015, guid: b965b37bb26d64c0f87d6fdb7c14a47a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -212,6 +213,18 @@ MonoBehaviour:
   spotlightFloorOffset: -0.69
   kissingScale: 0.3
   kissingOffset: {x: 0, y: 1.25}
+--- !u!210 &2602993760955206321
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6204900145306445028}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &6846986333696327832
 GameObject:
   m_ObjectHideFlags: 0
@@ -373,7 +386,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 18be5eac1c5004b7bb8b4a2356ed4e59, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

@@ -38,43 +38,51 @@ public class EnvironmentChanger : Editor
 
     private void UpdateSceneViewSprite()
     {
-        //Debug.Log("Updating scene view sprite");
-        // Perform the necessary actions to update the sprite in the scene view
-        // You may need to access the GameObject or script component to update the sprite in the scene view
-        // Get the currently selected GameObject in the scene
         GameObject selectedGameObject = Selection.activeGameObject;
-
-        // Check if a GameObject is selected
-        if (selectedGameObject != null)
-        {
-            // Get the component script attached to the selected GameObject
-            Environmental componentScript = selectedGameObject.GetComponent<Environmental>();
-
-            // Check if the component script is attached to the selected GameObject
-            if (componentScript != null)
-            {
-                // Call the method to update the sprite in the scene view
-
-                //Get the name of the sprite from the enum
-                string spritename = componentScript.getSpriteName();
-                //Get the sprite from the dictionary
-                Sprite targetSprite = componentScript.lookups.toDictionary()[spritename];
-                //Change the sprite out for the one specified in whichsprite
-                //Debug.Log("Changing sprite of object " + selectedGameObject.name + " to sprite " + spritename);
-                componentScript.gameObject.GetComponent<SpriteRenderer>().sprite = targetSprite;
-                componentScript.gameObject.GetComponent<Environmental>().configureSprite();
-
-
-            }
-            else
-            {
-                Debug.LogWarning("Editor issue: Environmental script not found");
-            }
-        }
-        else
+        if (selectedGameObject == null)
         {
             Debug.LogWarning("Editor issue: Gameobject not found");
+            return;
         }
+
+        Environmental componentScript = selectedGameObject.GetComponent<Environmental>();
+        if (componentScript == null)
+        {
+            Debug.LogWarning("Editor issue: Environmental script not found");
+            return;
+        }
+
+        SpriteRenderer spriteRenderer = componentScript.GetComponent<SpriteRenderer>();
+        Sprite oldSprite = spriteRenderer.sprite;
+
+        string spritename = componentScript.getSpriteName();
+        spriteRenderer.sprite = componentScript.lookups.toDictionary()[spritename];
+        componentScript.configureSprite();
+
+        // Only reset when the sprite actually changed, not on every Inspector edit
+        if (spriteRenderer.sprite != oldSprite)
+        {
+            ResetCollider(componentScript.GetComponent<PolygonCollider2D>(), spriteRenderer.sprite);
+        }
+    }
+
+    private void ResetCollider(PolygonCollider2D polygon, Sprite sprite)
+    {
+        // No collider, or deliberately empty: leave it alone
+        if (polygon == null || polygon.pathCount == 0 || sprite == null) return;
+
+        Undo.RecordObject(polygon, "Reset sprite collider");
+
+        List<Vector2> points = new List<Vector2>();
+        polygon.pathCount = sprite.GetPhysicsShapeCount();
+        for (int i = 0; i < polygon.pathCount; i++)
+        {
+            sprite.GetPhysicsShape(i, points);
+            polygon.SetPath(i, points.ToArray());
+        }
+
+        PrefabUtility.RecordPrefabInstancePropertyModifications(polygon);
+        EditorUtility.SetDirty(polygon);
     }
 }
 
