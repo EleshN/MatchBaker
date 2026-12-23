@@ -56,7 +56,7 @@ MonoBehaviour:
   speed: 2
   walkTime: {x: 0.5, y: 1}
   waitTime: {x: 1, y: 2}
-  baitedSpeedMultiplier: 1.5
+  baitedSpeedMultiplier: 4
   minFollowDistance: 1
   ThoughtBubble: {fileID: 4086808411507381533}
   ThoughtbubbleFood: {fileID: 7605984745739979644}

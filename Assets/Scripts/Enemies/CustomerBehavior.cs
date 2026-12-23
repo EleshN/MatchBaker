@@ -139,6 +139,11 @@ public class CustomerBehavior : MonoBehaviour
                 break;
             case CustomerState.IN_LINE:
                 transform.position = Vector3.MoveTowards(transform.position, lineTarget, speed * Time.deltaTime);
+                if (Vector2.Distance(transform.position, lineTarget) < .1f)
+                {
+                    GetComponent<Collider2D>().enabled = false;
+                    GetComponent<Collider2D>().enabled = true; //done ask
+                }
                 break;
             case CustomerState.SERVED:
                 // TODO: currently being served. have some sort of timer that
@@ -164,6 +169,7 @@ public class CustomerBehavior : MonoBehaviour
     public void AdvanceInLine(Vector3 offset)
     {
         lineTarget += offset;
+
     }
 
     public void ServeWithDelay(float delay)

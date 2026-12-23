@@ -45,6 +45,22 @@ public class MatchBehavior : MonoBehaviour
         }
 
     }
+    private void OTriggerStay2D(Collider2D collision)
+    {
+        CustomerBehavior customer = GetComponent<CustomerBehavior>();
+        CustomerBehavior otherCustomer = collision.gameObject.GetComponent<CustomerBehavior>();
+        if (otherCustomer)
+        {
+            print("Gameobject " + gameObject.name + " found " + otherCustomer.gameObject.name);
+            if (otherCustomer.LoverType == customer.MyType && otherCustomer.LoverFavoriteFood == customer.favoriteFood)
+            {
+                if (customer && customer.IsBaited() && otherCustomer && otherCustomer.IsServed())
+                {
+                    StartCoroutine(MwahCutscene(customer, otherCustomer));
+                }
+            }
+        }
+    }
 
     IEnumerator MwahCutscene(CustomerBehavior customer, CustomerBehavior otherCustomer)
     {
