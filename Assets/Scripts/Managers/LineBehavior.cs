@@ -32,6 +32,9 @@ public class LineBehavior : MonoBehaviour
     [SerializeField]
     readonly float frontLineDelayTime = 4f;
 
+    [SerializeField]
+    float emptyLineEndDelay = 0f;
+
     [Header("Level Construction")]
     [SerializeField]
     List<LineBehavior.NPCType> LineMembers;
@@ -92,6 +95,12 @@ public class LineBehavior : MonoBehaviour
 
         line.Dequeue();
 
+        if (line.Count == 0)
+        {
+            Invoke(nameof(CompleteLevel), emptyLineEndDelay);
+            return;
+        }
+
         foreach (CustomerBehavior customer in line)
         {
             customer.AdvanceInLine(offset);
@@ -101,5 +110,10 @@ public class LineBehavior : MonoBehaviour
         {
             line.Peek().ServeWithDelay(frontLineDelayTime);
         }
+    }
+
+    void CompleteLevel()
+    {
+        LevelProgress.CompleteCurrentLevel();
     }
 }

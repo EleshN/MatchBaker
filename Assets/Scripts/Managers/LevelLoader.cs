@@ -20,6 +20,27 @@ public class LevelLoader : MonoBehaviour
         else
         {
             Destroy(gameObject);
+            return;
+        }
+        if (anim)
+        {
+            Canvas fadeCanvas = anim.GetComponentInParent<Canvas>(true);
+            if (fadeCanvas)
+            {
+                fadeCanvas = fadeCanvas.rootCanvas;
+                fadeCanvas.enabled = true;
+                fadeCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                fadeCanvas.sortingOrder = short.MaxValue;
+
+                RectTransform fadeRect = anim.transform as RectTransform;
+                if (fadeRect && fadeRect != fadeCanvas.transform)
+                {
+                    fadeRect.anchorMin = Vector2.zero;
+                    fadeRect.anchorMax = Vector2.one;
+                    fadeRect.offsetMin = Vector2.zero;
+                    fadeRect.offsetMax = Vector2.zero;
+                }
+            }
         }
         //There should be a different level loader in every scene.
         // DontDestroyOnLoad(this.gameObject);

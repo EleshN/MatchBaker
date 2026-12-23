@@ -83,31 +83,7 @@ public class OrderManager : MonoBehaviour
 
     void BuildCanvas()
     {
-        GameObject canvasObject = new GameObject("OrderCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
-        canvasObject.transform.SetParent(transform, false);
-
-        Canvas canvas = canvasObject.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = canvasSortingOrder;
-
-        DialogueManager dialogue = FindFirstObjectByType<DialogueManager>(FindObjectsInactive.Include);
-        Canvas dialogueCanvas = dialogue && dialogue.box ? dialogue.box.GetComponentInParent<Canvas>(true) : null;
-        if (dialogueCanvas)
-        {
-            dialogueCanvas = dialogueCanvas.rootCanvas;
-            canvas.renderMode = dialogueCanvas.renderMode;
-            canvas.worldCamera = dialogueCanvas.worldCamera;
-            canvas.planeDistance = dialogueCanvas.planeDistance;
-            canvas.sortingLayerID = dialogueCanvas.sortingLayerID;
-            canvas.sortingOrder = dialogueCanvas.sortingOrder - 1;
-        }
-
-        CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = referenceResolution;
-        scaler.matchWidthOrHeight = 0.5f;
-
-        root = (RectTransform)canvasObject.transform;
+        root = HudCanvas.Create(transform, "OrderCanvas", referenceResolution, canvasSortingOrder);
     }
 
     public bool HasOrder(CustomerBehavior requester)
