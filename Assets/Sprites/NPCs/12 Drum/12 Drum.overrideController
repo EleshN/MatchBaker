@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 12 Drum
+  m_Controller: {fileID: 9100000, guid: 288ca302cf0c459d96799f3bd300fa78, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 2a226b600d454d82b09ee47134b9a469, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: dc4ef2fc03fe4f0cbb8b5848d7454013, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 06b9cc90316249e987e820ac21e98e33, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 3891675633a74b7aa99fdf6d4ef24c65, type: 2}
