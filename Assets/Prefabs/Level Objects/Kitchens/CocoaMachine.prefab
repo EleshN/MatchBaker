@@ -161,7 +161,7 @@ MonoBehaviour:
     loop: 0
     useProximity: 0
   dingSound:
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 7c221c861ffc84222bb3bc53d40b35f3, type: 3}
     volume: 0.5
     pitch: 1
     loop: 0

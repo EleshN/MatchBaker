@@ -730,7 +730,7 @@ MonoBehaviour:
   HorizSpeed: 16
   VertSpeed: 8
   snow:
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 59621f5c10d5349fd9bd7a18727c93c5, type: 3}
     volume: 0.5
     pitch: 1
     loop: 0
@@ -778,13 +778,13 @@ MonoBehaviour:
   leftSprite: {fileID: 8418169820180556265}
   rightSprite: {fileID: 3022863789743392374}
   popSound:
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: f14b2c8cc82214d2d83dd960f6b88b0e, type: 3}
     volume: 0.5
     pitch: 1
     loop: 0
     useProximity: 0
   trashSound:
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: f930fd4341fa5472781debda7f1c09cc, type: 3}
     volume: 0.5
     pitch: 1
     loop: 0

@@ -23,11 +23,14 @@ public class RoofSprite : MonoBehaviour
 
     void OnTriggerExit2D(Collider2D collision)
     {
-        roofImg.color = new Color(
+        if (collision.gameObject.name != "FoodZone")
+        {
+            roofImg.color = new Color(
                 roofImg.color.r,
                 roofImg.color.g,
                 roofImg.color.b,
                 1
             );
+        }
     }
 }
