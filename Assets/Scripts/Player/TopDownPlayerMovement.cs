@@ -15,11 +15,14 @@ public class TopDownPlayerMovement : MonoBehaviour
     [SerializeField]
     private Sound snow;
     private AudioSource snowSource;
-
-
+    private static Rigidbody2D activeRb;
     public static void DisableInputs()
     {
         AcceptInputs = false;
+        if (activeRb)
+        {
+            activeRb.velocity = Vector2.zero;
+        }
     }
     public static void EnableInputs()
     {
@@ -35,6 +38,7 @@ public class TopDownPlayerMovement : MonoBehaviour
     void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
+        activeRb = _rb;
     }
 
     // Update is called once per frame
@@ -46,7 +50,7 @@ public class TopDownPlayerMovement : MonoBehaviour
             _rb.velocity = new Vector2(inputs.x * HorizSpeed, inputs.y * VertSpeed);
             if (!Mathf.Approximately(0, _rb.velocity.magnitude) && snowSource == null)
             {
-                snowSource = AudioManager.instance.PlaySound(snow, this.transform);
+                snowSource = AudioManager.instance?.PlaySound(snow, this.transform);
             }
             else if (Mathf.Approximately(0, _rb.velocity.magnitude) && snowSource != null)
             {

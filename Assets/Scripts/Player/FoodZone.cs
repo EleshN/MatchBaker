@@ -60,11 +60,11 @@ public class FoodZone : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        FoodSmeller smeller = collision.GetComponent<FoodSmeller>();
-        if (smeller)
+        CustomerBehavior customer = collision.GetComponent<CustomerBehavior>();
+        if (customer)
         {
             FoodManager foodManager = FoodManager.instance;
-            smeller.InvokeMe(
+            customer.OnSmellFood(
                 foodManager.GetLeftFood(), foodManager.GetLeftLevel(),
                 foodManager.GetRightFood(), foodManager.GetRightLevel());
         }

@@ -73,7 +73,7 @@ public class Oven : Clickable
                     Giver.GiveLevel = ScriptableFood.FoodLevel.COOKED;
 
                     if (ovenSound != null) Destroy(ovenSound.gameObject);
-                    AudioManager.instance.PlaySound(dingSound, this.transform);
+                    AudioManager.instance?.PlaySound(dingSound, this.transform);
                 }
             }
             else if (timeTracker.fillRect.GetComponent<Image>().color == Color.green)
@@ -91,7 +91,7 @@ public class Oven : Clickable
                     timeTracker.fillRect.GetComponent<Image>().color = Color.red;
                     Giver.GiveLevel = ScriptableFood.FoodLevel.OVERCOOKED;
                     if (ovenSound != null) Destroy(ovenSound.gameObject);
-                    ovenSound = AudioManager.instance.PlaySound(fireSound, this.transform);
+                    ovenSound = AudioManager.instance?.PlaySound(fireSound, this.transform);
                 }
             }
         }
@@ -142,7 +142,7 @@ public class Oven : Clickable
                  _currentState = _nextState;
                 if (_nextState == OvenState.COOKING)
                 {
-                    ovenSound = AudioManager.instance.PlaySound(tickSound, this.transform);
+                    ovenSound = AudioManager.instance?.PlaySound(tickSound, this.transform);
                 }
        
             }

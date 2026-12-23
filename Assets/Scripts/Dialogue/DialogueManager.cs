@@ -18,6 +18,16 @@ public class DialogueManager : MonoBehaviour
     {
         return inuse;
     }
+
+    private bool dialogueEnabled = true;
+    public void SetDialogueEnabled(bool enabled)
+    {
+        dialogueEnabled = enabled;
+        if (!enabled && inuse)
+        {
+            EndDialogue();
+        }
+    }
     //private KeyCode next = KeyCode.Return;
 
     private Queue<string> sentences;
@@ -99,6 +109,10 @@ public class DialogueManager : MonoBehaviour
 
     public void startDialogue(Dialogue dialogue, DialogueTrigger newTrigger)
     {
+        if (!dialogueEnabled)
+        {
+            return;
+        }
         TopDownPlayerMovement.DisableInputs();
         if (currMinFrames <= 0)
         //If we are in a cutscene, don't worry about  dialogue getting triggered too fast.
