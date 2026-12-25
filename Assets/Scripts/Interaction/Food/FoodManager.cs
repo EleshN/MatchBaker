@@ -105,8 +105,6 @@ public class FoodManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-
-        DontDestroyOnLoad(gameObject);
         NullOut();
     }
 

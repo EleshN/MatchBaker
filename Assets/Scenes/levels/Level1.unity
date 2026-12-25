@@ -9716,7 +9716,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -48.53, y: 21.03}
+  m_AnchoredPosition: {x: -48.53, y: 19.15}
   m_SizeDelta: {x: 1620, y: 885}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1416211286
@@ -10906,7 +10906,7 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 457599033
   m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!1001 &1628211894

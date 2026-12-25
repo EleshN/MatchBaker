@@ -49,7 +49,7 @@ public class CalendarDay : MonoBehaviour
         // uncomment when moving into main menu...
         // DontDestroyOnLoad(gameObject);
         door = GetComponent<Image>();
-        levelText.SetText(level.ToString());
+        levelText.SetText((level + 1).ToString());
         if (npcSprites != null && level >= 0 && level < npcSprites.Length && npcSprites[level])
         {
             littleGuy.sprite = npcSprites[level];
@@ -81,8 +81,8 @@ public class CalendarDay : MonoBehaviour
     public void GoToLevel()
     {
         if (!open) return; // comment this line out if you want to be able to select any level
-        LevelLoader.instance.LoadScene("Level" + level.ToString());
-        
+        LevelLoader.instance.LoadScene("Level" + (level + 1).ToString());
+
     }
 
     // make these buttons that call level loaders..

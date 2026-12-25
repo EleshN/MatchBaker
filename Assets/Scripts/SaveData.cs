@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
-using UnityEditor.Build.Player;
 using UnityEngine;
 
 
@@ -19,7 +18,7 @@ public class SaveData : MonoBehaviour
     public static LevelData levelData;
     private static int levelCount = 12;
 
-    
+
 
     public static event Action LevelCompleted;
 
@@ -59,7 +58,7 @@ public class SaveData : MonoBehaviour
 
     public void OnEnable()
     {
-        if(dirty) GetData();
+        if (dirty) GetData();
         //should run before any puts right..?
     }
 
