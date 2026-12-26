@@ -46,6 +46,9 @@ public class MatchBehavior : MonoBehaviour
     [SerializeField]
     Vector2 kissingOffset = new Vector2(0f, 1.25f);
 
+    [SerializeField]
+    float cameraHeightOffset;
+
     const int DimOrder = 100;
     const int SpotlightBottomOrder = 101;
     const int CustomerOrder = 102;
@@ -59,6 +62,8 @@ public class MatchBehavior : MonoBehaviour
     readonly List<float> effectAlphas = new List<float>();
 
     LineBehavior line;
+
+    static MatchBehavior active;
 
     void Awake()
     {
@@ -99,6 +104,10 @@ public class MatchBehavior : MonoBehaviour
 
     IEnumerator MwahCutscene(CustomerBehavior customer, CustomerBehavior otherCustomer)
     {
+        if (active) yield break;
+        active = this;
+        Debug.Log($"Cutscene started by {name} with {otherCustomer.name}", this);
+
         Vector3 otherSpot = otherCustomer.transform.position;
         Vector3 spot = otherSpot + Vector3.right * sideOffset;
         customer.StartMwah(spot, approachSpeed, -1f);
@@ -141,7 +150,7 @@ public class MatchBehavior : MonoBehaviour
             camStartSize = cam.orthographicSize;
         }
 
-        Vector3 zoomPos = new Vector3(mid.x, mid.y, camStartPos.z);
+        Vector3 zoomPos = new Vector3(mid.x, mid.y + cameraHeightOffset, camStartPos.z);
         yield return Transition(cam, camStartPos, zoomPos, camStartSize, zoomedSize, 0f, 1f);
 
         yield return new WaitForSeconds(mwahDuration);
@@ -183,6 +192,8 @@ public class MatchBehavior : MonoBehaviour
         {
             line.MoveLineForward();
         }
+
+        active = null;
     }
 
     IEnumerator Transition(Camera cam, Vector3 fromPos, Vector3 toPos, float fromSize, float toSize, float fromFade, float toFade)
@@ -225,6 +236,7 @@ public class MatchBehavior : MonoBehaviour
 
     void AddEffect(string name, Sprite sprite, Vector3 position, float scale, int order, Color color, float alpha)
     {
+        Debug.Log("Adding effect " + name + " at " + position);
         if (!sprite)
         {
             return;

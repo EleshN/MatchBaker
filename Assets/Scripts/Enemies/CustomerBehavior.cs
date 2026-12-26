@@ -249,7 +249,7 @@ public class CustomerBehavior : MonoBehaviour
         Vector3 delta = transform.position - lastPosition;
         lastPosition = transform.position;
 
-        bool moving = delta.sqrMagnitude > MoveEpsilon * MoveEpsilon;
+        bool moving = state == CustomerState.MWAH || delta.sqrMagnitude > MoveEpsilon * MoveEpsilon;
         PlayAnim(moving ? WalkAnim : StandAnim);
 
         bool wiggling = state == CustomerState.MWAH && mwahArrived;
