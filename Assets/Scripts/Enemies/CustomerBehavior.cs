@@ -117,7 +117,7 @@ public class CustomerBehavior : MonoBehaviour
         trigger.Finished += OnOrderHeard;
         DialogueClickSystem.SetActive(true);
         ThoughtBubble.SetActive(false);
-        ThoughtBubble.SetActive(false);
+        ThoughtbubbleFood.SetActive(false);
     }
 
     void OnOrderHeard()

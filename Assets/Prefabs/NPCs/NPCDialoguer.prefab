@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6637653244851590874}
   - component: {fileID: 4053385593315120224}
   - component: {fileID: 1901831258537349924}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: NPCDialoguer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -221,7 +221,7 @@ GameObject:
   - component: {fileID: 7773511257682709795}
   - component: {fileID: 7895937392786567267}
   - component: {fileID: 773635560304001424}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -321,7 +321,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9078720111621453887}
   - component: {fileID: 600748393933105303}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: TalkIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -409,7 +409,7 @@ GameObject:
   - component: {fileID: 6038995601644693395}
   - component: {fileID: 8121598609397050368}
   - component: {fileID: 2059679396123205185}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}

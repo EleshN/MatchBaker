@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class Timer : MonoBehaviour
 {
@@ -53,7 +54,7 @@ public class Timer : MonoBehaviour
     if (levelTimer <= 0f)
     {
       finished = true;
-      LevelProgress.CompleteCurrentLevel();
+      SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
   }
 
