@@ -139,7 +139,7 @@ GameObject:
   - component: {fileID: 3055201893843613420}
   - component: {fileID: 4695644277538442556}
   - component: {fileID: 1888993561437296990}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: InteractionZone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -395,7 +395,7 @@ GameObject:
   - component: {fileID: 3549248450847468028}
   - component: {fileID: 3964676324723440213}
   - component: {fileID: 662850046851798966}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: FoodZone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -635,7 +635,7 @@ GameObject:
   - component: {fileID: 9223226159909792543}
   - component: {fileID: 6176337674463701793}
   - component: {fileID: 3451069005434254729}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}

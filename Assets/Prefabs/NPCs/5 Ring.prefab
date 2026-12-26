@@ -1,5 +1,110 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1388493067844794299
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7604025345103784086}
+  - component: {fileID: 4706861276779548698}
+  - component: {fileID: 8629619275144554932}
+  m_Layer: 8
+  m_Name: Sensor
+  m_TagString: NPC
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7604025345103784086
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1388493067844794299}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4112084149273222188}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4706861276779548698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1388493067844794299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1df37546d86c84295a36f294fb80ffec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mwahDuration: 2
+  approachSpeed: 8
+  sideOffset: 1
+  zoomedSize: 3
+  zoomDuration: 0.5
+  kissingSprite: {fileID: -4422829228332081525, guid: d74f534a52d98499caad2705cc2a528b, type: 3}
+  spotlightTopSprite: {fileID: -4062703593085191257, guid: d4533eb828cd64da0b1519df22117d5f, type: 3}
+  spotlightBottomSprite: {fileID: -6345338916895031097, guid: bfb3e4fc460554996895839f37a62f21, type: 3}
+  dimAlpha: 0.7
+  spotlightScale: 0.3
+  spotlightFloorOffset: 0.5
+  kissingScale: 0.3
+  kissingOffset: {x: 0, y: 5.5}
+  cameraHeightOffset: 3
+--- !u!61 &8629619275144554932
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1388493067844794299}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 2.81}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 4.04, y: 5.62}
+    newSize: {x: 6, y: 6}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 4.04, y: 5.62}
+  m_EdgeRadius: 0
 --- !u!1 &3700409708857487651
 GameObject:
   m_ObjectHideFlags: 0
@@ -12,12 +117,11 @@ GameObject:
   - component: {fileID: 4579961553321811596}
   - component: {fileID: 6880597909106006785}
   - component: {fileID: 8029706673304461639}
-  - component: {fileID: 7538476963604000476}
-  - component: {fileID: 3909132579649329965}
   - component: {fileID: 2712328297125067123}
-  m_Layer: 0
+  - component: {fileID: 2177853424372295355}
+  m_Layer: 7
   m_Name: 5 Ring
-  m_TagString: Untagged
+  m_TagString: NPC
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -37,6 +141,7 @@ Transform:
   m_Children:
   - {fileID: 623745669505955075}
   - {fileID: 1801824129301282601}
+  - {fileID: 7604025345103784086}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4579961553321811596
@@ -142,8 +247,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!61 &7538476963604000476
-BoxCollider2D:
+--- !u!210 &2712328297125067123
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3700409708857487651}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_SortAtRoot: 0
+--- !u!70 &2177853424372295355
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -172,60 +289,13 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 2.765}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 4.8, y: 5.53}
-    newSize: {x: 6, y: 6}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 4.8, y: 5.53}
-  m_EdgeRadius: 0
---- !u!114 &3909132579649329965
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3700409708857487651}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1df37546d86c84295a36f294fb80ffec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mwahDuration: 2
-  approachSpeed: 8
-  sideOffset: 1
-  zoomedSize: 3
-  zoomDuration: 0.5
-  kissingSprite: {fileID: -4422829228332081525, guid: d74f534a52d98499caad2705cc2a528b, type: 3}
-  spotlightTopSprite: {fileID: -4062703593085191257, guid: d4533eb828cd64da0b1519df22117d5f, type: 3}
-  spotlightBottomSprite: {fileID: -6345338916895031097, guid: bfb3e4fc460554996895839f37a62f21, type: 3}
-  dimAlpha: 0.7
-  spotlightScale: 0.3
-  spotlightFloorOffset: 0.5
-  kissingScale: 0.3
-  kissingOffset: {x: 0, y: 5.5}
-  cameraHeightOffset: 3
---- !u!210 &2712328297125067123
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3700409708857487651}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
-  m_SortAtRoot: 0
+  m_Direction: 0
 --- !u!1 &4086808411507381533
 GameObject:
   m_ObjectHideFlags: 0

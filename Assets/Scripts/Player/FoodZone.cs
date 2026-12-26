@@ -60,7 +60,7 @@ public class FoodZone : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        CustomerBehavior customer = collision.GetComponent<CustomerBehavior>();
+        CustomerBehavior customer = collision.GetComponentInParent<CustomerBehavior>();
         if (customer)
         {
             FoodManager foodManager = FoodManager.instance;

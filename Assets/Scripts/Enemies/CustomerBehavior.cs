@@ -103,14 +103,9 @@ public class CustomerBehavior : MonoBehaviour
         {
             body = gameObject.AddComponent<Rigidbody2D>();
         }
-        body.bodyType = RigidbodyType2D.Kinematic;
+        body.bodyType = RigidbodyType2D.Dynamic;
         body.gravityScale = 0f;
-
-        foreach (Collider2D col in GetComponents<Collider2D>())
-        {
-            col.isTrigger = true;
-        }
-
+        body.freezeRotation = true;
     }
 
     public void InitializeLineWaiter(LineBehavior.NPCType betrothed, string betrothedFood)

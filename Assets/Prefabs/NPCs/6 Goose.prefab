@@ -99,12 +99,11 @@ GameObject:
   - component: {fileID: 5077782389930722651}
   - component: {fileID: 6788335464589238715}
   - component: {fileID: 6353624534190390674}
-  - component: {fileID: 4460021157607674011}
-  - component: {fileID: 7769201721473069689}
   - component: {fileID: 1672286768279627268}
-  m_Layer: 0
+  - component: {fileID: 718167867394165455}
+  m_Layer: 7
   m_Name: 6 Goose
-  m_TagString: Untagged
+  m_TagString: NPC
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -124,6 +123,7 @@ Transform:
   m_Children:
   - {fileID: 8772083554535512143}
   - {fileID: 2465564100025100371}
+  - {fileID: 4758259264471321249}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5077782389930722651
@@ -229,8 +229,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!61 &4460021157607674011
-BoxCollider2D:
+--- !u!210 &1672286768279627268
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4373732542458276667}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_SortAtRoot: 0
+--- !u!70 &718167867394165455
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -259,60 +271,13 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 2.905}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 3.34, y: 5.81}
-    newSize: {x: 6, y: 6}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 3.34, y: 5.81}
-  m_EdgeRadius: 0
---- !u!114 &7769201721473069689
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4373732542458276667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1df37546d86c84295a36f294fb80ffec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mwahDuration: 2
-  approachSpeed: 8
-  sideOffset: 1
-  zoomedSize: 3
-  zoomDuration: 0.5
-  kissingSprite: {fileID: -4422829228332081525, guid: d74f534a52d98499caad2705cc2a528b, type: 3}
-  spotlightTopSprite: {fileID: -4062703593085191257, guid: d4533eb828cd64da0b1519df22117d5f, type: 3}
-  spotlightBottomSprite: {fileID: -6345338916895031097, guid: bfb3e4fc460554996895839f37a62f21, type: 3}
-  dimAlpha: 0.7
-  spotlightScale: 0.3
-  spotlightFloorOffset: 0.5
-  kissingScale: 0.3
-  kissingOffset: {x: 0, y: 5.5}
-  cameraHeightOffset: 3
---- !u!210 &1672286768279627268
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4373732542458276667}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
-  m_SortAtRoot: 0
+  m_Direction: 0
 --- !u!1 &8526888000596547804
 GameObject:
   m_ObjectHideFlags: 0
@@ -399,6 +364,111 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &8677357389056479299
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4758259264471321249}
+  - component: {fileID: 929954356924523486}
+  - component: {fileID: 2647402229686975060}
+  m_Layer: 8
+  m_Name: Sensor
+  m_TagString: NPC
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4758259264471321249
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8677357389056479299}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3060194663924936493}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &929954356924523486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8677357389056479299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1df37546d86c84295a36f294fb80ffec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mwahDuration: 2
+  approachSpeed: 8
+  sideOffset: 1
+  zoomedSize: 3
+  zoomDuration: 0.5
+  kissingSprite: {fileID: -4422829228332081525, guid: d74f534a52d98499caad2705cc2a528b, type: 3}
+  spotlightTopSprite: {fileID: -4062703593085191257, guid: d4533eb828cd64da0b1519df22117d5f, type: 3}
+  spotlightBottomSprite: {fileID: -6345338916895031097, guid: bfb3e4fc460554996895839f37a62f21, type: 3}
+  dimAlpha: 0.7
+  spotlightScale: 0.3
+  spotlightFloorOffset: 0.5
+  kissingScale: 0.3
+  kissingOffset: {x: 0, y: 5.5}
+  cameraHeightOffset: 3
+--- !u!61 &2647402229686975060
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8677357389056479299}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 2.905}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 3.34, y: 5.81}
+    newSize: {x: 6, y: 6}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 3.34, y: 5.81}
+  m_EdgeRadius: 0
 --- !u!1001 &2800531239683443393
 PrefabInstance:
   m_ObjectHideFlags: 0

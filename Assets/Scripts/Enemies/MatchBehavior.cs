@@ -72,8 +72,12 @@ public class MatchBehavior : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        CustomerBehavior customer = GetComponent<CustomerBehavior>();
-        CustomerBehavior otherCustomer = other.gameObject.GetComponent<CustomerBehavior>();
+        if (other.CompareTag("NPC"))
+        {
+            Debug.Log("Collided with object " + other.gameObject.name);
+        }
+        CustomerBehavior customer = GetComponentInParent<CustomerBehavior>();
+        CustomerBehavior otherCustomer = other.gameObject.GetComponentInParent<CustomerBehavior>();
         if (otherCustomer)
         {
             if (otherCustomer.LoverType == customer.MyType && otherCustomer.LoverFavoriteFood == customer.favoriteFood)
@@ -88,8 +92,8 @@ public class MatchBehavior : MonoBehaviour
     }
     private void OTriggerStay2D(Collider2D collision)
     {
-        CustomerBehavior customer = GetComponent<CustomerBehavior>();
-        CustomerBehavior otherCustomer = collision.gameObject.GetComponent<CustomerBehavior>();
+        CustomerBehavior customer = GetComponentInParent<CustomerBehavior>();
+        CustomerBehavior otherCustomer = collision.gameObject.GetComponentInParent<CustomerBehavior>();
         if (otherCustomer)
         {
             if (otherCustomer.LoverType == customer.MyType && otherCustomer.LoverFavoriteFood == customer.favoriteFood)
