@@ -79,16 +79,18 @@ public class DialogueManager : MonoBehaviour
         }
 
         DontDestroyOnLoad(gameObject);
-    }
 
-    // Start is called before the first frame update
-    void Start()
-    {
         sentences = new Queue<string>();
         box.gameObject.SetActive(false);
         box.enabled = false;
         dialogueText.text = "";
         currentTextInUse = dialogueText;
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
+
     }
 
     private void Update()
