@@ -168,6 +168,7 @@ MonoBehaviour:
   ThoughtbubbleFood: {fileID: 6846986333696327832}
   mwahWiggleFrequency: 3
   matchedWalkTime: 4
+  visualChangeCooldown: 0.5
   LoverFavoriteFood: {fileID: 0}
   LoverType: 0
   DialogueClickSystem: {fileID: 2320918386742056320}
@@ -293,9 +294,9 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 2.45}
-  m_Size: {x: 3.33, y: 4.9}
-  m_Direction: 0
+  m_Offset: {x: -0.00000014892697, y: 0.7507103}
+  m_Size: {x: 2.79, y: 1.5014309}
+  m_Direction: 1
 --- !u!1 &6846986333696327832
 GameObject:
   m_ObjectHideFlags: 0

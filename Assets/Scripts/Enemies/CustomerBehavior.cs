@@ -42,6 +42,9 @@ public class CustomerBehavior : MonoBehaviour
     [SerializeField]
     float matchedWalkTime = 4f;
 
+    [SerializeField]
+    float visualChangeCooldown = 0.5f;
+
     TopDownPlayerMovement player;
 
     enum CustomerState
@@ -85,6 +88,7 @@ public class CustomerBehavior : MonoBehaviour
     SpriteRenderer spriteRenderer;
     Vector3 lastPosition;
     int currentAnim;
+    float nextVisualChangeTime;
 
 
     void Awake()
@@ -244,24 +248,37 @@ public class CustomerBehavior : MonoBehaviour
         Vector3 delta = transform.position - lastPosition;
         lastPosition = transform.position;
 
-        bool moving = state == CustomerState.MWAH || delta.sqrMagnitude > MoveEpsilon * MoveEpsilon;
-        PlayAnim(moving ? WalkAnim : StandAnim);
-
-        bool wiggling = state == CustomerState.MWAH && mwahArrived;
-        if (moving && !wiggling && Mathf.Abs(delta.x) > MoveEpsilon)
-        {
-            Face(delta.x);
-        }
-    }
-
-    void PlayAnim(int anim)
-    {
-        if (!animator || anim == currentAnim)
+        if (Time.time < nextVisualChangeTime)
         {
             return;
         }
+
+        bool moving = state == CustomerState.MWAH || delta.sqrMagnitude > MoveEpsilon * MoveEpsilon;
+        bool changed = PlayAnim(moving ? WalkAnim : StandAnim);
+
+        bool wiggling = state == CustomerState.MWAH && mwahArrived;
+        if (spriteRenderer && moving && !wiggling && Mathf.Abs(delta.x) > MoveEpsilon)
+        {
+            bool wasFlipped = spriteRenderer.flipX;
+            Face(delta.x);
+            changed |= spriteRenderer.flipX != wasFlipped;
+        }
+
+        if (changed)
+        {
+            nextVisualChangeTime = Time.time + visualChangeCooldown;
+        }
+    }
+
+    bool PlayAnim(int anim)
+    {
+        if (!animator || anim == currentAnim)
+        {
+            return false;
+        }
         currentAnim = anim;
         animator.Play(anim);
+        return true;
     }
 
     public void Face(float xDirection)
@@ -311,6 +328,7 @@ public class CustomerBehavior : MonoBehaviour
         mwahApproachSpeed = approachSpeed;
         mwahFacing = facing;
         mwahArrived = false;
+        nextVisualChangeTime = 0f;
     }
 
     public bool HasReachedMwahSpot()
@@ -322,6 +340,7 @@ public class CustomerBehavior : MonoBehaviour
     {
         state = CustomerState.MATCHED;
         matchedDirection = exitDirection.normalized;
+        nextVisualChangeTime = 0f;
         Destroy(gameObject, matchedWalkTime);
     }
 
