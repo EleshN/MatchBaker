@@ -27875,7 +27875,7 @@ PrefabInstance:
     - target: {fileID: 3984504541940275234, guid: 3697d5fe49fd484d80a483b7866265be, type: 3}
       propertyPath: favoriteFood
       value: 
-      objectReference: {fileID: 11400000, guid: f3fb86befa94246ad9856642f6907da8, type: 2}
+      objectReference: {fileID: 11400000, guid: 453d5ca86105f4360ab6b5d8557574ae, type: 2}
     - target: {fileID: 4003479432015594788, guid: 3697d5fe49fd484d80a483b7866265be, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.44
