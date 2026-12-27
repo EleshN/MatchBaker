@@ -10520,9 +10520,9 @@ MonoBehaviour:
         m_CallState: 2
   EnableIfClickable:
   - {fileID: 2195854126737676203}
-  MinCookTime: 6
-  WarningTime: 12
-  MaxCookTime: 15
+  MinCookTime: 10
+  WarningTime: 18
+  MaxCookTime: 20
   timeTracker: {fileID: 2379864771603019370}
   Giver: {fileID: 7050497393535037689}
   Takers:
