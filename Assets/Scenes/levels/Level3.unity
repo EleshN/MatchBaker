@@ -4713,6 +4713,34 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1627046335884074738, guid: 89d80dc80f2d24e93ad6fd0efcdf526b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1627046335884074738, guid: 89d80dc80f2d24e93ad6fd0efcdf526b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1627046335884074738, guid: 89d80dc80f2d24e93ad6fd0efcdf526b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 981982531}
+    - target: {fileID: 1627046335884074738, guid: 89d80dc80f2d24e93ad6fd0efcdf526b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1627046335884074738, guid: 89d80dc80f2d24e93ad6fd0efcdf526b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: InvokeEnable
+      objectReference: {fileID: 0}
+    - target: {fileID: 1627046335884074738, guid: 89d80dc80f2d24e93ad6fd0efcdf526b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Inv_Enable, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1627046335884074738, guid: 89d80dc80f2d24e93ad6fd0efcdf526b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2819571996008609631, guid: 89d80dc80f2d24e93ad6fd0efcdf526b, type: 3}
       propertyPath: m_Name
       value: EveryLevel
@@ -4723,7 +4751,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8139412677541279468, guid: 89d80dc80f2d24e93ad6fd0efcdf526b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 214640974}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7918852172865312169, guid: 89d80dc80f2d24e93ad6fd0efcdf526b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 981982531}
   m_SourcePrefab: {fileID: 100100000, guid: 89d80dc80f2d24e93ad6fd0efcdf526b, type: 3}
 --- !u!224 &387929065 stripped
 RectTransform:
@@ -11899,6 +11930,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3516491161691362127, guid: f14ad23efe9394c8191d0e4c5d4df254, type: 3}
   m_PrefabInstance: {fileID: 978406143}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &981982526 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7918852172865312169, guid: 89d80dc80f2d24e93ad6fd0efcdf526b, type: 3}
+  m_PrefabInstance: {fileID: 387929064}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &981982531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981982526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bd5a9cd3e633428eb761fa668c4afd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SetActive: 0
+  target: {fileID: 214640973}
 --- !u!1001 &983141252
 PrefabInstance:
   m_ObjectHideFlags: 0
