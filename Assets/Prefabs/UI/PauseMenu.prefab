@@ -1846,8 +1846,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55d6d6957092741b58cb0974b2ac246c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PauseMenuObject: {fileID: 0}
-  BookMenuObject: {fileID: 0}
+  PauseMenuObject: {fileID: 7737363585147724795}
+  BookMenuObject: {fileID: 4225476362071080678}
 --- !u!1 &4753609664723516168
 GameObject:
   m_ObjectHideFlags: 0

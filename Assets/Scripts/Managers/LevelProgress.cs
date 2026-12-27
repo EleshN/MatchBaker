@@ -23,10 +23,12 @@ public static class LevelProgress
 
         int level = CurrentLevel();
         LevelData data = SaveData.GetLevelData();
+        Debug.Log("Completing level with progress");
         if (level >= 0 && level < data.completed.Length)
         {
-            Score score = Object.FindFirstObjectByType<Score>();
-            SaveData.CompleteLevel(level, score ? score.GetScore() : 0);
+            int score = (int)GameObject.FindFirstObjectByType<Timer>().TimeLeft();
+            Debug.Log("Completing level " + (level - 1) + " with score " + score);
+            SaveData.CompleteLevel(level - 1, score);
         }
 
         string next = level >= 0 ? "Level" + (level + 1) : FallbackScene;
