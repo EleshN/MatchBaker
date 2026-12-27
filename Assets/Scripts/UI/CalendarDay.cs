@@ -53,7 +53,6 @@ public class CalendarDay : MonoBehaviour
         if (npcSprites != null && level >= 0 && level < npcSprites.Length && npcSprites[level])
         {
             littleGuy.sprite = npcSprites[level];
-            littleGuy.preserveAspect = true;
         }
         CheckOpen();
 
