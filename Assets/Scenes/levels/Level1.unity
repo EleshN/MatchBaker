@@ -801,8 +801,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   minSize: 1.5
-  maxSize: 2
-  pulseSpeed: 0.01
+  maxSize: 2.5
+  pulseSpeed: 0.5
+  ShrinkSpeed: 5
 --- !u!212 &123753711
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1081,8 +1082,8 @@ MonoBehaviour:
   dialogue:
     SourceName: 
     sentences:
-    - Now, find the customer's crush. Right click near them to let them smell your
-      yummy treat and get them to follow you back to the customer.
+    - Now, find the customer's crush. Hold right click near them to let them smell
+      your yummy treat and get them to follow you back to the customer.
   currentSentence: -1
   sounds: []
   CallBackAnimator: {fileID: 0}
@@ -3268,6 +3269,7 @@ MonoBehaviour:
   minSize: -0.025
   maxSize: -0.02
   pulseSpeed: 0.01
+  ShrinkSpeed: 0
 --- !u!114 &496543266
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4614,6 +4616,7 @@ MonoBehaviour:
   minSize: 0.02
   maxSize: 0.025
   pulseSpeed: 0.01
+  ShrinkSpeed: 0
 --- !u!114 &777709468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6233,6 +6236,7 @@ MonoBehaviour:
   minSize: 0.02
   maxSize: 0.025
   pulseSpeed: 0.01
+  ShrinkSpeed: 0
 --- !u!114 &1009183883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13836,6 +13840,7 @@ MonoBehaviour:
   minSize: 0.02
   maxSize: 0.025
   pulseSpeed: 0.01
+  ShrinkSpeed: 0
 --- !u!114 &2048506026
 MonoBehaviour:
   m_ObjectHideFlags: 0

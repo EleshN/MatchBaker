@@ -13,20 +13,22 @@ public class Pulse : MonoBehaviour
     [SerializeField]
     float pulseSpeed;
 
+    [SerializeField]
+    float ShrinkSpeed = 0;
+
     private bool isShrinking; //if false is growing
-
-    // Start is called before the first frame update
-    void Start()
-    {
-
-    }
 
     // Update is called once per frame
     void Update()
     {
         if (isShrinking)
         {
-            float newScale = transform.localScale.x - Time.deltaTime * pulseSpeed;
+            float shrinkSpeed = pulseSpeed;
+            if (ShrinkSpeed != 0)
+            {
+                shrinkSpeed = ShrinkSpeed;
+            }
+            float newScale = transform.localScale.x - Time.deltaTime * shrinkSpeed;
             transform.localScale = new Vector3(newScale, newScale, 1);
             if (newScale < minSize)
             {
