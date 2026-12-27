@@ -6765,13 +6765,12 @@ MonoBehaviour:
   - {fileID: 7202697932514508882, guid: 5d6d6d12c4224dcb8dc08d1f29c0563c, type: 3}
   offset: {x: 4, y: 0, z: 0}
   emptyLineEndDelay: 0
-  LineMembers: 0a000000010000000800000000000000
-  BetrothedNPCs: 05000000020000000900000004000000
+  LineMembers: 0a0000000100000008000000
+  BetrothedNPCs: 050000000200000009000000
   BetrothedFoods:
   - Sugar Cookies!
   - Chocolate Chip Cookies!
   - Gingerbread Cookies!
-  - Chocolate Chip Cookies!
 --- !u!4 &543608630
 Transform:
   m_ObjectHideFlags: 0

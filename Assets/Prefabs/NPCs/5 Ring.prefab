@@ -156,7 +156,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa0d6644571574089a8020f70052116e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MyType: 0
+  MyType: 4
   favoriteFood: {fileID: 0}
   alwaysBaited: 0
   speed: 2

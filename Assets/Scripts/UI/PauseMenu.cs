@@ -7,7 +7,12 @@ using UnityEngine;
 public class PauseMenu : MonoBehaviour
 {
     [SerializeField]
-    MenuScreen PauseMenuObject;
+    GameObject PauseMenuObject;
+
+    [SerializeField]
+    GameObject BookMenuObject;
+
+    private GameObject _currentScreen;
 
     #region 
     private bool GetPauseInput()
@@ -21,12 +26,12 @@ public class PauseMenu : MonoBehaviour
     {
         if (!GameManager.instance.IsGamePaused() && GetPauseInput())
         {
-            Pause();
+            Pause(PauseMenuObject);
         }
         else if (
             GameManager.instance.IsGamePaused()
             && GetPauseInput()
-            && PauseMenuObject.gameObject.activeInHierarchy
+            && _currentScreen.activeInHierarchy
             //Don't do this if we're on another screen, original screen must be enabled
             )
         {
@@ -34,13 +39,14 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    public void Pause()
+    public void Pause(GameObject Enable)
     {
         if (GameManager.instance.TogglePause())
         {
             //Game successfully paused
             Time.timeScale = 0f;
-            PauseMenuObject.gameObject.SetActive(true);
+            Enable.SetActive(true);
+            _currentScreen = Enable;
         }
     }
 
@@ -48,15 +54,14 @@ public class PauseMenu : MonoBehaviour
     {
         Time.timeScale = 1f;
         GameManager.instance.TogglePause();
-        PauseMenuObject.GetComponent<MenuScreen>().DisableOtherScreens(); //Safeguard against unpausing while not on main pause menu
-        PauseMenuObject.gameObject.SetActive(false);
+        _currentScreen.gameObject.SetActive(false);
     }
 
-    public void PauseOrUnpause()
+    public void PauseOrUnpause(GameObject enable)
     {
         if (!GameManager.instance.IsGamePaused())
         {
-            Pause();
+            Pause(enable);
         }
         else
         {

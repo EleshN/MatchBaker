@@ -58,7 +58,7 @@ public class Clickable : MonoBehaviour
 
     public void MakeClickable()
     {
-        Debug.Log("Making clickable");
+        //Debug.Log("Making clickable");
         if (_currCooldown <= 0)
         {
             clickableNow = true;
@@ -69,7 +69,7 @@ public class Clickable : MonoBehaviour
 
     public void MakeNotClickable()
     {
-        Debug.Log("Making not clickable");
+        //Debug.Log("Making not clickable");
         clickableNow = false;
         if (myButton)
         {
