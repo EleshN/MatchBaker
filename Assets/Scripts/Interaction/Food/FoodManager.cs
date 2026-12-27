@@ -134,8 +134,13 @@ public class FoodManager : MonoBehaviour
 
     public bool TakePlayerFood(FoodStation source)
     {
+        return TakePlayerFood(source.TakeFood, source.TakeLevel);
+    }
+
+    public bool TakePlayerFood(ScriptableFood food, ScriptableFood.FoodLevel level)
+    {
         Debug.Log("Taking player food");
-        if (source.TakeFood == NullFood)
+        if (food == NullFood)
         {
             //Null take food is a trash can, discard all food.
             Debug.Log("Trash can!");
@@ -146,7 +151,7 @@ public class FoodManager : MonoBehaviour
             FoodTrashed?.Invoke(trashedLeft, trashedRight);
             return true;
         }
-        else if (leftFood == source.TakeFood && leftLevel == source.TakeLevel)
+        else if (leftFood == food && leftLevel == level)
         {
             AudioManager.instance?.PlaySound(popSound, this.transform);
             Debug.Log("Left hand giving food");
@@ -169,7 +174,7 @@ public class FoodManager : MonoBehaviour
             }
             return true;
         }
-        else if (rightFood == source.TakeFood && rightLevel == source.TakeLevel)
+        else if (rightFood == food && rightLevel == level)
         {
             Debug.Log("right hand givings food");
             rightFood = NullFood;

@@ -108,6 +108,9 @@ public class MatchBehavior : MonoBehaviour
 
     IEnumerator MwahCutscene(CustomerBehavior customer, CustomerBehavior otherCustomer)
     {
+        //Take player's food
+        FoodManager.instance.TakePlayerFood(customer.favoriteFood, ScriptableFood.FoodLevel.COOKED);
+
         if (active) yield break;
         active = this;
         Debug.Log($"Cutscene started by {name} with {otherCustomer.name}", this);
